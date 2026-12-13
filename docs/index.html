@@ -132,6 +132,7 @@ a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;color:var(--ink);width:100%}
 .card .c-cover{position:relative;height:168px;overflow:hidden;flex:none}
+.card .c-cover.c-cover-photo,.card .c-cover:has(.photo-cover-img){height:auto;aspect-ratio:4/3}
 .svg-cover{position:absolute;inset:0;display:grid;place-items:center}
 .svg-cover svg{width:86px;height:86px;opacity:.95}
 .fav{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass-strong);backdrop-filter:blur(10px);display:grid;place-items:center;color:var(--muted)}
@@ -159,6 +160,7 @@ a{color:inherit}
 .progress i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .2s}
 .icon-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--glass2);display:grid;place-items:center;color:var(--ink)}
 .reader-hero{position:relative;height:300px;overflow:hidden}
+.reader-hero.reader-hero-photo,.reader-hero:has(.photo-cover-img){height:auto;aspect-ratio:4/3}
 .reader-hero .svg-cover{position:absolute;inset:0}
 .reader-hero .svg-cover svg{width:120px;height:120px}
 .reader-inner{padding:22px 24px 36px}
@@ -184,7 +186,7 @@ a{color:inherit}
 .step-media.step-media-photo img{position:relative;z-index:2;display:block;width:100%;height:auto;aspect-ratio:1290/2796;margin:0}
 .step-media.step-media-photo-wide{width:100%;max-width:none;margin:0;border-radius:0;border:0;border-bottom:1px solid var(--line);box-shadow:none}
 .step-media.step-media-photo-wide img{aspect-ratio:1290/968}
-.photo-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.photo-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;aspect-ratio:4/3}
 .step-media-photo .photo-zoom-hint{top:10px;right:10px}
 .step-media-photo{cursor:zoom-in}
 .step-media-photo img{cursor:zoom-in}
@@ -312,7 +314,7 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
   .cats{gap:8px;margin:16px 2px 4px}
   .cat{padding:0 15px;font-size:14px}
   .sec-head{margin:22px 2px 12px}
-  .reader-panel{inset:0;border-radius:0} .reader-hero{height:220px} .reader-inner{padding:18px 16px 30px}
+  .reader-panel{inset:0;border-radius:0} .reader-hero{height:220px} .reader-hero.reader-hero-photo,.reader-hero:has(.photo-cover-img){height:auto;aspect-ratio:4/3} .reader-inner{padding:18px 16px 30px}
   .step-media{height:176px} .step-scene{width:84px;height:84px;border-radius:24px} .step-scene svg{width:46px;height:46px} .step-body{padding:16px}
   .contact-row strong{white-space:normal;word-break:break-all}
   .share-info{padding:17px}
@@ -616,7 +618,7 @@ function render(){
   }
   $("grid").innerHTML = list.map(function(t){
     var fav = state.favs[t.id];
-    return '<article class="card glass"><div class="c-cover">'+coverHTML(t)+'<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+t.id+'" aria-label="收藏这篇教程"><svg width="19" height="19" viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button></div><div class="c-body">'+metaHTML(t)+'<h3>'+t.title+'</h3><p class="desc">'+t.desc+'</p><div class="foot">'+(state.done[t.id]?'<span class="done-tag">已完成 ✓</span>':'<span></span>')+'<button type="button" class="btn btn-ghost" data-open="'+t.id+'" style="min-height:40px;padding:0 16px;font-size:14px">查看教程</button></div></div></article>';
+    return '<article class="card glass"><div class="c-cover'+(t.id===1?" c-cover-photo":"")+'">'+coverHTML(t)+'<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+t.id+'" aria-label="收藏这篇教程"><svg width="19" height="19" viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button></div><div class="c-body">'+metaHTML(t)+'<h3>'+t.title+'</h3><p class="desc">'+t.desc+'</p><div class="foot">'+(state.done[t.id]?'<span class="done-tag">已完成 ✓</span>':'<span></span>')+'<button type="button" class="btn btn-ghost" data-open="'+t.id+'" style="min-height:40px;padding:0 16px;font-size:14px">查看教程</button></div></div></article>';
   }).join("");
   bindCards();
 }
@@ -627,7 +629,7 @@ function bindCards(){
 function openReader(id){
   var t = TUTORIALS.filter(function(x){return x.id===id})[0]; if(!t) return; state.current=t;
   $("readerContent").innerHTML =
-    '<div class="reader-hero">'+coverHTML(t)+'</div><div class="reader-inner">'+metaHTML(t)+'<h2>'+t.title+'</h2><p class="intro">'+t.intro+'</p>'+
+    '<div class="reader-hero'+(t.id===1?" reader-hero-photo":"")+'">'+coverHTML(t)+'</div><div class="reader-inner">'+metaHTML(t)+'<h2>'+t.title+'</h2><p class="intro">'+t.intro+'</p>'+
     '<div class="box"><h4>开始前准备</h4><ul>'+t.needs.map(function(n){return '<li>'+n+'</li>'}).join("")+'</ul></div>'+
     '<div class="steps">'+t.steps.map(function(s,i){ return '<div class="step">'+stepVisual(t,i)+'<div class="step-body"><div class="step-num">'+(i+1)+'</div><div class="step-main"><h4>'+s.t+'</h4><p>'+s.d+'</p>'+codeHTML(s.code)+linkHTML(s.link)+'<div class="tip">'+s.tip+'</div></div></div></div>'; }).join("")+'</div>'+
     '<div class="reader-actions"><button type="button" class="btn btn-primary" id="doneBtn">'+(state.done[t.id]?"已完成 ✓ 再点取消":"我做完了，标记完成")+'</button><button type="button" class="btn btn-ghost" id="nextBtn">下一篇 →</button></div></div>';
