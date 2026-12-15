@@ -386,44 +386,6 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
   .share-status{margin-left:0}
   .share-rules{padding-left:28px}
 }
-
-/* 小店 · 手动发货演示 */
-.shop-view{display:flex;flex-direction:column;gap:16px}
-.shop-view[hidden]{display:none}
-.shop-note{border-radius:18px;padding:13px 17px;font-size:13.5px;color:var(--muted);line-height:1.7;display:flex;gap:9px;align-items:flex-start}
-.shop-note svg{flex:none;color:var(--amber);margin-top:3px}
-.shop-note b{color:var(--ink)}
-.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.shop-card{border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px}
-.shop-card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.shop-ic{width:44px;height:44px;flex:none;border-radius:13px;color:#fff;display:grid;place-items:center}
-.shop-ic svg{width:23px;height:23px}
-.shop-demo{font-size:11.5px;font-weight:800;color:var(--amber);background:color-mix(in srgb, var(--amber) 13%, transparent);border:1px solid color-mix(in srgb, var(--amber) 32%, transparent);border-radius:999px;padding:4px 10px}
-.shop-stock{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--teal);background:color-mix(in srgb, var(--teal) 12%, transparent);border-radius:999px;padding:5px 11px;white-space:nowrap}
-.shop-stock.out{color:var(--coral);background:color-mix(in srgb, var(--coral) 12%, transparent)}
-.shop-card h4{margin:2px 0 0;font-size:18px;font-weight:900;line-height:1.4}
-.shop-desc{font-size:13.5px;color:var(--muted);line-height:1.7;flex:1}
-.shop-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding-top:14px;border-top:1px dashed var(--line)}
-.shop-price{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:900;color:var(--ink);line-height:1}
-.shop-price small{font-size:13px;font-weight:700;color:var(--muted)}
-.shop-buy{min-height:44px;padding:0 24px}
-.shop-buy[disabled]{background:color-mix(in srgb, var(--muted) 35%, transparent);color:var(--muted);box-shadow:none;cursor:not-allowed}
-.shop-modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
-.shop-modal.open{display:flex}
-.shop-modal-bg{position:absolute;inset:0;background:rgba(10,26,23,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.shop-modal-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;border-radius:28px;background:var(--glass-strong);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);padding:26px 24px 22px;text-align:center}
-.shop-modal-close{position:absolute;top:12px;right:12px}
-.shop-modal-card h3{font-size:20px;font-weight:900;margin-top:2px;padding:0 36px}
-.shop-modal-price{margin-top:6px;font-size:15px;color:var(--muted)}
-.shop-modal-price b{font-family:"Noto Serif SC",serif;font-size:24px;color:var(--teal)}
-.qr-placeholder{width:190px;height:190px;margin:18px auto 10px;border-radius:18px;background:#fff;border:1.5px dashed color-mix(in srgb, var(--amber) 60%, transparent);display:grid;place-items:center;padding:16px}
-.qr-placeholder svg{width:100%;height:100%;display:block}
-.qr-cap{font-size:13px;font-weight:800;color:var(--amber)}
-.shop-steps{margin:16px 0 0;padding:13px 16px 13px 34px;background:var(--glass2);border:1px solid var(--line);border-radius:16px;text-align:left;line-height:1.9;color:var(--muted);font-size:13.5px}
-.shop-steps b{color:var(--ink)}
-.shop-modal-done{width:100%;justify-content:center;margin-top:16px;min-height:48px}
-@media (max-width:860px){ .shop-grid{grid-template-columns:1fr} }
-@media (max-width:560px){ .shop-card{padding:17px} .shop-modal{padding:14px;align-items:flex-end;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))} .shop-modal-card{padding:24px 18px 18px;border-radius:26px} .qr-placeholder{width:172px;height:172px} }
 /* 背景音乐开关 · 右下角旋转音符按钮 */
 .music-btn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55;width:52px;height:52px;min-height:52px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--teal);padding:0}
 .music-btn .note{width:24px;height:24px;display:block;opacity:.55;transition:opacity .2s ease}
@@ -587,31 +549,6 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
     </div>
   </div>
 
-
-  <div class="shop-view" id="shopView" hidden>
-    <p class="shop-note glass"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg><span><b>手动发货演示：</b>以下为示例商品与占位收款码，仅供预览版式，暂不支持真实购买。正式上架时替换为真实商品、价格与收款码。</span></p>
-    <div class="shop-grid">
-      <article class="shop-card glass" aria-label="示例卡密 A（示例商品）">
-        <div class="shop-card-head"><span class="shop-ic" style="background:linear-gradient(135deg,var(--teal),var(--teal2))" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span><span class="shop-demo">示例商品</span><span class="shop-stock">库存 10</span></div>
-        <h4>示例卡密 A</h4>
-        <p class="shop-desc">示例简介：付款后站长核对到账，手动发送卡密。真实商品上架后在此写清用途、有效期与使用说明。</p>
-        <div class="shop-foot"><span class="shop-price"><small>¥</small>9.9</span><button type="button" class="btn btn-primary shop-buy" data-shop-buy data-name="示例卡密 A" data-price="9.9">购买</button></div>
-      </article>
-      <article class="shop-card glass" aria-label="示例账号 B（示例商品）">
-        <div class="shop-card-head"><span class="shop-ic" style="background:linear-gradient(135deg,#155e75,#38bdf8)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-3.8 4-6 8-6s7.2 2.2 8 6"/></svg></span><span class="shop-demo">示例商品</span><span class="shop-stock">库存 3</span></div>
-        <h4>示例账号 B</h4>
-        <p class="shop-desc">示例简介：付款后站长核对到账，手动发送账号信息。真实商品上架后在此写清地区、类型与注意事项。</p>
-        <div class="shop-foot"><span class="shop-price"><small>¥</small>19.9</span><button type="button" class="btn btn-primary shop-buy" data-shop-buy data-name="示例账号 B" data-price="19.9">购买</button></div>
-      </article>
-      <article class="shop-card glass" aria-label="示例会员 C（示例商品，已售罄）">
-        <div class="shop-card-head"><span class="shop-ic" style="background:linear-gradient(135deg,#9a3412,#f97316)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5.3 5.5.7-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.7L12 3Z"/></svg></span><span class="shop-demo">示例商品</span><span class="shop-stock out">库存 0 · 已售罄</span></div>
-        <h4>示例会员 C</h4>
-        <p class="shop-desc">示例简介：库存为 0 时购买按钮自动置灰。补货后改回库存数字即可重新开放购买。</p>
-        <div class="shop-foot"><span class="shop-price"><small>¥</small>29.9</span><button type="button" class="btn btn-primary shop-buy" disabled aria-disabled="true">已售罄</button></div>
-      </article>
-    </div>
-  </div>
-
   <footer>Copyright © 2026 小K技术网 版权所有</footer>
 </div>
 
@@ -624,24 +561,6 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
   <span class="music-slash" aria-hidden="true"></span>
 </button>
 <div class="music-tip" id="musicTip" role="status">点击此处关闭音乐</div>
-
-
-<div class="shop-modal" id="shopModal" role="dialog" aria-modal="true" aria-labelledby="shopModalTitle" aria-hidden="true">
-  <div class="shop-modal-bg" id="shopModalBg"></div>
-  <div class="shop-modal-card">
-    <button type="button" class="icon-btn shop-modal-close" id="shopModalClose" aria-label="关闭购买弹窗"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <h3 id="shopModalTitle">示例商品</h3>
-    <p class="shop-modal-price">应付 <b id="shopModalPrice">¥0</b></p>
-    <div class="qr-placeholder" role="img" aria-label="收款码占位，待替换"><svg viewBox="0 0 21 21" fill="#17332e" aria-hidden="true"><rect x="9" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="19" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/><rect x="0" y="0" width="7" height="7" fill="#17332e"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3" fill="#17332e"/><rect x="14" y="0" width="7" height="7" fill="#17332e"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3" fill="#17332e"/><rect x="0" y="14" width="7" height="7" fill="#17332e"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3" fill="#17332e"/></svg></div>
-    <p class="qr-cap">收款码占位，待替换</p>
-    <ol class="shop-steps">
-      <li><b>扫码付款</b>，备注填写商品名；</li>
-      <li>付款后<b>截图发站长微信</b>（微信号见个人简介卡）；</li>
-      <li>站长<b>核对到账后手动发卡</b>，请留意微信回复。</li>
-    </ol>
-    <button type="button" class="btn btn-ghost shop-modal-done" id="shopModalDone">知道了</button>
-  </div>
-</div>
 
 <div class="reader" id="reader" aria-hidden="true">
   <div class="reader-bg" id="readerBg"></div>
@@ -799,7 +718,7 @@ var TUTORIALS = [
      {d:"想切回自动，把【🚀 策略选择】重新选回【自动选择】即可；也可以直接选某个国家组，在该地区内自动选优。手动固定适合看视频防跳地区、或某个节点送中时手动避开；日常建议自动。"}]},
    {t:"以后怎么更新", d:"脚本有新版时，进【工具】→【进阶配置】→【脚本】刷新 flclash-override，再回配置的【扩展】里点【立即应用】。机场订阅更新不用重配，覆写会自动重新套用。"}]}
 ];
-var CATS = ["全部","Windows","Apple","Android","Ai","账号分享","常用工具","小店"];
+var CATS = ["全部","Windows","Apple","Android","Ai","账号分享","常用工具"];
 var state = {cat:"全部", q:"", favs:{}, done:{}, current:null};
 var $ = function(id){return document.getElementById(id)};
 function coverHTML(item){ if(item.cover) return '<img class="photo-cover-img" src="'+esc(item.cover.src)+'" alt="'+esc(item.cover.alt||"")+'">'; return SVG_COVERS[item.svg] || SVG_COVERS.router; }
@@ -817,10 +736,7 @@ function render(){
   var isTools = state.cat==="常用工具";
   var tv = $("toolsView");
   if(tv) tv.hidden = !isTools;
-  var isShop = state.cat==="小店";
-  var shv = $("shopView");
-  if(shv) shv.hidden = !isShop;
-  $("grid").style.display = (isShare || isTools || isShop) ? "none" : "";
+  $("grid").style.display = (isShare || isTools) ? "none" : "";
   if(isShare){
     $("countPill").textContent = "账号分享 · 示例卡片";
     $("listHint").textContent = "共享账号仅供临时下载使用，下载完请及时退出登录";
@@ -830,12 +746,6 @@ function render(){
   if(isTools){
     $("countPill").textContent = "常用工具 · 4 个网站";
     $("listHint").textContent = "点任意卡片，在新标签页打开对应网站";
-    $("empty").hidden = true;
-    return;
-  }
-  if(isShop){
-    $("countPill").textContent = "小店 · 手动发货演示";
-    $("listHint").textContent = "示例商品预览：点「购买」查看手动发货流程";
     $("empty").hidden = true;
     return;
   }
@@ -1444,34 +1354,6 @@ render();
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(tip) tip.classList.add("show"); }); });
     tipTimer = setTimeout(hideTip, 3000);
   }
-})();
-</script>
-
-<script>
-(function(){
-  var modal=document.getElementById("shopModal");
-  if(!modal) return;
-  var title=document.getElementById("shopModalTitle");
-  var price=document.getElementById("shopModalPrice");
-  function openShop(name,p){
-    title.textContent=name;
-    price.textContent="¥"+p;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden","false");
-    document.getElementById("shopModalClose").focus();
-  }
-  function closeShop(){
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden","true");
-  }
-  document.addEventListener("click",function(e){
-    var btn=e.target.closest?e.target.closest("[data-shop-buy]"):null;
-    if(btn&&!btn.disabled) openShop(btn.getAttribute("data-name"),btn.getAttribute("data-price"));
-  });
-  document.getElementById("shopModalBg").addEventListener("click",closeShop);
-  document.getElementById("shopModalClose").addEventListener("click",closeShop);
-  document.getElementById("shopModalDone").addEventListener("click",closeShop);
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&modal.classList.contains("open")) closeShop(); });
 })();
 </script>
 <script src="assets/imgs-0.js"></script><script src="assets/imgs-1.js"></script><script src="assets/imgs-2.js"></script><script src="assets/imgs-3.js"></script><script src="assets/imgs-4.js"></script><script src="assets/imgs-5.js"></script><script>function __fixImgs(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG_([0-9a-f]+)__/);if(m&&window.__IMGS&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});}new MutationObserver(__fixImgs).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});document.addEventListener('DOMContentLoaded',__fixImgs);__fixImgs();</script></body>
