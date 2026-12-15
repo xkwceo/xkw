@@ -386,21 +386,41 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
   .share-status{margin-left:0}
   .share-rules{padding-left:28px}
 }
-/* 背景音乐开关 · 旋转音符按钮，位于右下角 tawk.to 聊天窗上方，避免重叠 */
-.music-btn{position:fixed;right:18px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:55;width:52px;height:52px;min-height:52px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--teal);padding:0}
-.music-btn .note{width:24px;height:24px;display:block;opacity:.55;transition:opacity .2s ease}
+/* 右下角悬浮组：自制在线咨询头像钮（48px）在最下，背景音乐钮（44px）在它上方，上下排列不重叠 */
+.chat-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:55;width:48px;height:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);padding:3px;transition:transform .18s ease,opacity .22s ease;animation:chatFabIn .45s ease .15s backwards}
+.chat-fab:hover{transform:scale(1.06)}
+.chat-fab:active{transform:scale(.94)}
+.chat-fab:focus-visible{outline:3px solid var(--teal2);outline-offset:3px}
+.chat-fab.is-hidden{opacity:0;transform:scale(.8);pointer-events:none}
+@keyframes chatFabIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.chat-fab-ring{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;border:1.5px solid var(--glass-strong);box-shadow:inset 0 0 0 1px rgba(15,118,110,.12)}
+.chat-fab-ring img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.chat-online{position:absolute;top:0;right:0;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2.5px solid var(--glass-strong);box-shadow:0 2px 6px rgba(22,163,74,.45);pointer-events:none}
+.chat-fab.is-away .chat-online{background:#f59e0b;box-shadow:0 2px 6px rgba(217,119,6,.45)}
+.chat-fab.is-offline .chat-online{background:#9ca3af;box-shadow:none}
+.chat-unread{position:absolute;top:-4px;left:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;border:2px solid var(--glass-strong);font-size:11px;font-weight:800;line-height:15px;text-align:center;box-shadow:0 4px 10px rgba(229,72,77,.4);pointer-events:none}
+.chat-unread[hidden]{display:none}
+.chat-fab-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1;padding:8px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease}
+.chat-fab:hover .chat-fab-tip,.chat-fab:focus-visible .chat-fab-tip,.chat-fab.show-tip .chat-fab-tip{opacity:1;transform:translate(0,-50%)}
+.chat-fab.is-loading::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid color-mix(in srgb, var(--teal2) 30%, transparent);border-top-color:var(--teal);animation:chatFabSpin .8s linear infinite;pointer-events:none}
+@keyframes chatFabSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .chat-fab{animation:none;transition:none} .chat-fab:hover,.chat-fab:active{transform:none} .chat-fab-tip{transition:none} .chat-fab.is-loading::after{animation:none} }
+@media (max-width:560px){ .chat-fab{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));width:46px;height:46px;min-height:46px} .chat-fab-tip{display:none} }
+/* 背景音乐开关 · 旋转音符按钮，位于自制聊天按钮上方 */
+.music-btn{position:fixed;right:20px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:55;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--teal);padding:0}
+.music-btn .note{width:21px;height:21px;display:block;opacity:.55;transition:opacity .2s ease}
 .music-btn.playing .note{opacity:1;animation:noteSpin 3.2s linear infinite}
 @keyframes noteSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.music-slash{position:absolute;left:50%;top:50%;width:32px;height:2.5px;border-radius:99px;background:var(--coral);transform:translate(-50%,-50%) rotate(-45deg);opacity:1;transition:opacity .2s ease;pointer-events:none}
+.music-slash{position:absolute;left:50%;top:50%;width:28px;height:2.5px;border-radius:99px;background:var(--coral);transform:translate(-50%,-50%) rotate(-45deg);opacity:1;transition:opacity .2s ease;pointer-events:none}
 .music-btn.playing .music-slash{opacity:0}
 @media (prefers-reduced-motion: reduce){ .music-btn.playing .note{animation:none} .music-btn .note,.music-slash{transition:none} }
-@media (max-width:560px){ .music-btn{right:14px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));width:48px;height:48px;min-height:48px} .music-btn .note{width:22px;height:22px} }
-/* 自动播放提示气泡 · 指向聊天窗上方的音乐按钮，3 秒后自动消失 */
-.music-tip{position:fixed;right:84px;bottom:calc(107px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:56;max-width:calc(100vw - 110px);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;line-height:1.4;padding:9px 13px;border-radius:999px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
+@media (max-width:560px){ .music-btn{right:16px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));width:42px;height:42px;min-height:42px} .music-btn .note{width:20px;height:20px} }
+/* 自动播放提示气泡 · 指向音乐按钮，3 秒后自动消失 */
+.music-tip{position:fixed;right:76px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:56;max-width:calc(100vw - 100px);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;line-height:1.4;padding:9px 13px;border-radius:999px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
 .music-tip.show{opacity:1;transform:translateX(0)}
 .music-tip::after{content:"";position:absolute;right:-6px;top:50%;width:11px;height:11px;background:var(--glass-strong);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
 @media (prefers-reduced-motion: reduce){ .music-tip{transition:none} }
-@media (max-width:560px){ .music-tip{right:76px;bottom:calc(99px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));font-size:12.5px;padding:8px 12px} }
+@media (max-width:560px){ .music-tip{right:68px;bottom:calc(73px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));font-size:12.5px;padding:8px 12px} }
 </style>
 </head>
 <body>
@@ -561,6 +581,13 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
   <span class="music-slash" aria-hidden="true"></span>
 </button>
 <div class="music-tip" id="musicTip" role="status">点击此处关闭音乐</div>
+<!-- 自制在线咨询悬浮按钮：tawk.to 默认绿色气泡已隐藏，点这个头像钮打开聊天窗 -->
+<button type="button" class="chat-fab" id="chatFab" aria-label="在线咨询，打开聊天窗口" aria-haspopup="dialog" title="在线咨询">
+  <span class="chat-fab-ring"><img src="__IMG_cad896eab5__" alt="" aria-hidden="true"></span>
+  <span class="chat-online" aria-hidden="true"></span>
+  <span class="chat-unread" id="chatUnread" hidden aria-hidden="true">1</span>
+  <span class="chat-fab-tip" aria-hidden="true">在线咨询</span>
+</button>
 
 <div class="reader" id="reader" aria-hidden="true">
   <div class="reader-bg" id="readerBg"></div>
@@ -1356,16 +1383,133 @@ render();
   }
 })();
 </script>
-<!--Start of Tawk.to Script-->
+<!--Start of Tawk.to Script · 自制悬浮按钮版：隐藏默认绿色气泡，用右下角头像钮打开聊天窗-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b219847ecb0604407a0d44a/1k9tjlmal';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
+  var fab = document.getElementById("chatFab");
+  var badge = document.getElementById("chatUnread");
+  var DIRECT_CHAT = "https://tawk.to/chat/6b219847ecb0604407a0d44a/1k9tjlmal";
+  var tawkReady = false;    /* onLoad 已触发 */
+  var scriptFailed = false; /* embed 脚本加载失败（断网/被拦截） */
+  var chatOpen = false;     /* 聊天窗处于展开状态 */
+  var hasOpened = false;    /* 访客打开过聊天窗（之后客服消息才计未读，自动问候不算） */
+  var pendingOpen = false;  /* 未加载完时点了按钮，等就绪后自动打开 */
+  var unread = 0;
+  var pollTimer = null, pollDeadline = 0, watchdogTimer = null;
+
+  function setBadge(){
+    if(!badge) return;
+    if(unread > 0){ badge.textContent = unread > 9 ? "9+" : String(unread); badge.hidden = false; }
+    else { badge.hidden = true; }
+    if(fab) fab.setAttribute("aria-label", unread > 0 ? "在线咨询，有 " + unread + " 条未读消息，打开聊天窗口" : "在线咨询，打开聊天窗口");
+  }
+  function showFab(){ if(fab) fab.classList.remove("is-hidden"); }
+  function hideFab(){ if(fab) fab.classList.add("is-hidden"); }
+  function setLoading(on){
+    if(!fab) return;
+    fab.classList.toggle("is-loading", !!on);
+    if(on) fab.setAttribute("aria-busy", "true"); else fab.removeAttribute("aria-busy");
+  }
+  function hideDefaultBubble(){
+    try{ if(typeof Tawk_API.hideWidget === "function") Tawk_API.hideWidget(); }catch(e){}
+  }
+  function canOpen(){ return typeof Tawk_API.maximize === "function"; }
+
+  function openChat(){
+    pendingOpen = false;
+    setLoading(false);
+    if(fab) fab.classList.remove("show-tip");
+    hasOpened = true;
+    unread = 0; setBadge();
+    hideFab(); /* 先藏起自制钮，避免和展开的聊天窗叠在一起 */
+    try{
+      Tawk_API.maximize();
+    }catch(e){
+      showFab();
+      window.open(DIRECT_CHAT, "_blank", "noopener");
+      return;
+    }
+    /* 兜底：若聊天窗迟迟没展开（onChatMaximized 未触发），把按钮还回来，别让入口消失 */
+    if(watchdogTimer) clearTimeout(watchdogTimer);
+    watchdogTimer = setTimeout(function(){ if(!chatOpen) showFab(); }, 1600);
+  }
+
+  function stopPolling(){
+    if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+  }
+  function giveUpWaiting(){
+    /* 等太久还没加载出来：改走直接聊天链接；若弹窗被浏览器拦下，下次点击直接跳链接 */
+    stopPolling();
+    pendingOpen = false;
+    setLoading(false);
+    scriptFailed = true;
+    var win = window.open(DIRECT_CHAT, "_blank", "noopener");
+    if(!win && fab) fab.classList.add("show-tip");
+  }
+  function waitThenOpen(){
+    pendingOpen = true;
+    setLoading(true);
+    pollDeadline = Date.now() + 12000;
+    stopPolling();
+    pollTimer = setInterval(function(){
+      if(canOpen()){ stopPolling(); if(pendingOpen) openChat(); }
+      else if(Date.now() > pollDeadline){ giveUpWaiting(); }
+    }, 300);
+  }
+
+  if(fab){
+    fab.addEventListener("click", function(){
+      if(scriptFailed && !canOpen()){ window.open(DIRECT_CHAT, "_blank", "noopener"); return; }
+      if(canOpen()) openChat();
+      else waitThenOpen(); /* tawk 还没加载完：转圈等待，就绪后自动打开 */
+    });
+  }
+
+  /* 以下回调必须在 embed 脚本加载前挂好 */
+  Tawk_API.onLoad = function(){
+    tawkReady = true;
+    hideDefaultBubble();
+    if(pendingOpen && canOpen()){ stopPolling(); openChat(); }
+  };
+  Tawk_API.onChatMaximized = function(){
+    chatOpen = true;
+    hasOpened = true;
+    unread = 0; setBadge();
+    setLoading(false);
+    hideFab();
+  };
+  Tawk_API.onChatMinimized = function(){
+    chatOpen = false;
+    showFab();
+    hideDefaultBubble(); /* 最小化后别让默认绿色气泡冒出来 */
+  };
+  Tawk_API.onChatEnded = function(){
+    chatOpen = false;
+    showFab();
+    hideDefaultBubble();
+  };
+  Tawk_API.onChatMessageAgent = function(){
+    if(chatOpen || !hasOpened) return;
+    unread += 1;
+    setBadge();
+  };
+  Tawk_API.onStatusChange = function(status){
+    if(!fab) return;
+    fab.classList.toggle("is-away", status === "away");
+    fab.classList.toggle("is-offline", status === "offline");
+  };
+
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6b219847ecb0604407a0d44a/1k9tjlmal';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s1.onerror=function(){
+    scriptFailed = true;
+    if(pendingOpen) giveUpWaiting();
+  };
+  s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
