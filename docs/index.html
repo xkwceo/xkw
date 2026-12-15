@@ -386,21 +386,21 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
   .share-status{margin-left:0}
   .share-rules{padding-left:28px}
 }
-/* 背景音乐开关 · 右下角旋转音符按钮 */
-.music-btn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55;width:52px;height:52px;min-height:52px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--teal);padding:0}
+/* 背景音乐开关 · 旋转音符按钮，位于右下角 tawk.to 聊天窗上方，避免重叠 */
+.music-btn{position:fixed;right:18px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:55;width:52px;height:52px;min-height:52px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--teal);padding:0}
 .music-btn .note{width:24px;height:24px;display:block;opacity:.55;transition:opacity .2s ease}
 .music-btn.playing .note{opacity:1;animation:noteSpin 3.2s linear infinite}
 @keyframes noteSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .music-slash{position:absolute;left:50%;top:50%;width:32px;height:2.5px;border-radius:99px;background:var(--coral);transform:translate(-50%,-50%) rotate(-45deg);opacity:1;transition:opacity .2s ease;pointer-events:none}
 .music-btn.playing .music-slash{opacity:0}
 @media (prefers-reduced-motion: reduce){ .music-btn.playing .note{animation:none} .music-btn .note,.music-slash{transition:none} }
-@media (max-width:560px){ .music-btn{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:48px;height:48px;min-height:48px} .music-btn .note{width:22px;height:22px} }
-/* 自动播放提示气泡 · 指向右下角音乐按钮，3 秒后自动消失 */
-.music-tip{position:fixed;right:84px;bottom:calc(29px + env(safe-area-inset-bottom,0px));z-index:56;max-width:calc(100vw - 110px);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;line-height:1.4;padding:9px 13px;border-radius:999px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
+@media (max-width:560px){ .music-btn{right:14px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));width:48px;height:48px;min-height:48px} .music-btn .note{width:22px;height:22px} }
+/* 自动播放提示气泡 · 指向聊天窗上方的音乐按钮，3 秒后自动消失 */
+.music-tip{position:fixed;right:84px;bottom:calc(107px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:56;max-width:calc(100vw - 110px);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;line-height:1.4;padding:9px 13px;border-radius:999px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
 .music-tip.show{opacity:1;transform:translateX(0)}
 .music-tip::after{content:"";position:absolute;right:-6px;top:50%;width:11px;height:11px;background:var(--glass-strong);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
 @media (prefers-reduced-motion: reduce){ .music-tip{transition:none} }
-@media (max-width:560px){ .music-tip{right:76px;bottom:calc(25px + env(safe-area-inset-bottom,0px));font-size:12.5px;padding:8px 12px} }
+@media (max-width:560px){ .music-tip{right:76px;bottom:calc(99px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));font-size:12.5px;padding:8px 12px} }
 </style>
 </head>
 <body>
@@ -1356,5 +1356,18 @@ render();
   }
 })();
 </script>
-<script src="assets/imgs-0.js"></script><script src="assets/imgs-1.js"></script><script src="assets/imgs-2.js"></script><script src="assets/imgs-3.js"></script><script src="assets/imgs-4.js"></script><script src="assets/imgs-5.js"></script><script>function __fixImgs(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG_([0-9a-f]+)__/);if(m&&window.__IMGS&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});}new MutationObserver(__fixImgs).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});document.addEventListener('DOMContentLoaded',__fixImgs);__fixImgs();</script></body>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b219847ecb0604407a0d44a/1k9tjlmal';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<script src="assets/imgs-0.js"></script><script src="assets/imgs-1.js"></script><script src="assets/imgs-2.js"></script><script src="assets/imgs-3.js"></script><script src="assets/imgs-4.js"></script><script src="assets/imgs-5.js"></script><script>(function(){function fix(){var m=window.__IMGS||{};document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])im.src=m[mm[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])el.setAttribute('style',s.replace(mm[0],m[mm[1]]));});}window.__fixImgs=fix;fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});})();</script></body>
 </html>
