@@ -4,7 +4,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<link rel="icon" href="data:,"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' fill='%23fff' font-family='Arial' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='48' cy='16' r='4' fill='%237FD1C0'/%3E%3C/svg%3E"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' fill='%23fff' font-family='Arial' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='48' cy='16' r='4' fill='%237FD1C0'/%3E%3C/svg%3E"/>
 <title>小K技术分享-教程网</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -123,6 +124,19 @@ a{color:inherit}
 .profile-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
 .profile-tags span{font-size:12.5px;font-weight:600;border-radius:999px;padding:6px 12px;background:var(--glass);border:1px solid var(--line);color:var(--teal)}
 .profile-foot{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+.profile-services{margin-top:auto;padding-top:18px}
+.services-label{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--teal);text-align:center;white-space:nowrap}
+.services-label::before,.services-label::after{content:"";flex:1;border-top:1px dashed color-mix(in srgb, var(--teal) 32%, transparent)}
+.services-grid{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.service-pill{--svc:var(--teal);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);background:color-mix(in srgb, var(--svc) 11%, transparent);border:1px solid color-mix(in srgb, var(--svc) 30%, transparent);border-radius:999px;padding:8px 6px;white-space:nowrap}
+.service-pill svg{flex:none;color:var(--svc)}
+.service-pill:nth-child(2){--svc:var(--sky)}
+.service-pill:nth-child(3){--svc:var(--amber)}
+.service-pill:nth-child(4){--svc:var(--coral)}
+.service-pill:nth-child(6){--svc:var(--sky)}
+.service-pill:nth-child(7){--svc:var(--amber)}
+.service-pill:nth-child(8){--svc:var(--coral)}
+@media (max-width:400px){ .services-grid{gap:6px} .service-pill{font-size:11.5px;gap:4px;padding:7px 2px} .service-pill svg{width:13px;height:13px} }
 .profile-top{background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);border-radius:24px;margin-bottom:12px}
 .cats{display:flex;gap:9px;flex-wrap:wrap;margin:22px 2px 6px}
 .cat{border-radius:999px;padding:0 18px;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line)}
@@ -289,46 +303,29 @@ a{color:inherit}
 .step-link a svg{flex:none}
 .reader-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
-/* 个人简介卡底部联系方式 */
-.profile-contact{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:9px}
-.profile-contact-label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--teal)}
-.contact-row{display:flex;align-items:center;gap:10px;width:100%;font-size:14px;background:var(--glass);border:1px solid var(--line);border-radius:13px;padding:9px 12px;color:var(--ink);text-decoration:none;text-align:left;transition:background .18s ease,transform .18s ease}
-.contact-row:hover{background:var(--glass-strong)}
-.contact-row .ic{width:30px;height:30px;flex:none;border-radius:9px;background:color-mix(in srgb, var(--teal) 13%, transparent);color:var(--teal);display:grid;place-items:center}
-.contact-row .contact-kind{color:var(--muted);font-size:13px;flex:none}
-.contact-row strong{font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.contact-row .contact-action{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;color:var(--teal);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-button.contact-row{font:inherit;cursor:pointer;min-height:44px}
-@media (prefers-reduced-motion: reduce){ .contact-row{transition:none} }
-/* 账号分享 · 共享账号卡片页 */
-.share-view{display:flex;flex-direction:column;gap:16px}
-.share-view[hidden]{display:none}
-.share-info{border-radius:var(--radius);padding:20px 22px}
-.share-info-head{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
-.share-ic{width:46px;height:46px;flex:none;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 22px rgba(15,118,110,.28)}
-.share-ic svg{width:24px;height:24px}
-.share-info-head h3{font-size:19px;font-weight:900}
-.share-info-head p{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.6}
-.share-demo-tag{margin-left:auto;font-size:12px;font-weight:800;color:var(--amber);background:color-mix(in srgb, var(--amber) 13%, transparent);border:1px solid color-mix(in srgb, var(--amber) 32%, transparent);border-radius:999px;padding:5px 11px;white-space:nowrap}
-.share-rules{margin:15px 0 0;padding:13px 16px 13px 34px;background:var(--glass2);border:1px solid var(--line);border-radius:16px;line-height:1.9;color:var(--muted);font-size:13.5px}
-.share-rules b{color:var(--ink)}
-.share-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.share-card{border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:11px}
-.share-card-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
-.share-app-ic{width:42px;height:42px;flex:none;border-radius:12px;background:linear-gradient(135deg,#155e75,#38bdf8);color:#fff;display:grid;place-items:center}
-.share-app-ic svg{width:22px;height:22px}
-.share-app-meta{min-width:0}
-.share-app-meta h4{margin:0;font-size:16.5px;font-weight:800}
-.share-app-meta p{font-size:12.5px;color:var(--muted);line-height:1.5}
-.share-status{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:var(--teal);background:color-mix(in srgb, var(--teal) 13%, transparent);border:1px solid color-mix(in srgb, var(--teal) 30%, transparent);border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.share-status i{width:7px;height:7px;border-radius:50%;background:var(--teal2);display:block}
-.share-demo{flex:none;font-size:11.5px;font-weight:800;color:var(--amber);background:color-mix(in srgb, var(--amber) 13%, transparent);border-radius:999px;padding:4px 9px}
-.share-field{display:flex;align-items:center;gap:10px;background:var(--glass2);border:1px solid var(--line);border-radius:13px;padding:8px 8px 8px 13px;min-height:48px}
-.share-field-k{flex:none;font-size:12.5px;font-weight:700;color:var(--teal);width:32px}
-.share-field-v{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.share-copy{flex:none;min-height:36px;border:1px solid var(--line);background:var(--glass-strong);color:var(--teal);font-weight:700;font-size:13px;border-radius:999px;padding:0 15px}
-.share-copy:hover{background:var(--glass)}
-.share-card-note{font-size:12.5px;color:var(--muted);line-height:1.6}
+/* 右下角悬浮联系方式弹窗：锚定头像按钮上方展开，展开时临时盖住音乐按钮，关闭后恢复 */
+.contact-pop{position:fixed;right:18px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:57;width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 110px);overflow-y:auto;border-radius:24px;padding:18px;background:var(--glass-strong);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.96);transform-origin:calc(100% - 24px) 100%;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.3,1.15),visibility 0s linear .28s}
+.contact-pop.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.3,1.15),visibility 0s}
+.contact-pop-head{display:flex;align-items:center;gap:12px}
+.contact-pop-avatar{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;object-position:center;display:block;border:2px solid var(--glass-strong);box-shadow:0 6px 16px rgba(15,118,110,.25);background:#fff}
+.contact-pop-name{font-size:17px;font-weight:900;line-height:1.3}
+.contact-pop-sub{margin-top:2px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;line-height:1.4}
+.contact-pop-sub i{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.contact-pop-close{margin-left:auto;width:36px;height:36px;min-height:36px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--glass2);display:grid;place-items:center;color:var(--muted)}
+.contact-pop-close:hover{color:var(--ink);background:var(--glass)}
+.contact-pop-note{margin-top:13px;font-size:12px;line-height:1.65;color:var(--muted);background:color-mix(in srgb, var(--teal) 8%, transparent);border:1px solid color-mix(in srgb, var(--teal) 16%, transparent);border-radius:12px;padding:9px 11px}
+.contact-pop-rows{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.contact-row{display:flex;align-items:center;gap:10px;width:100%;font-size:14px;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:9px 10px 9px 12px;color:var(--ink);text-align:left}
+.contact-row .ic{width:32px;height:32px;flex:none;border-radius:10px;background:color-mix(in srgb, var(--teal) 13%, transparent);color:var(--teal);display:grid;place-items:center}
+.contact-row .contact-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.contact-row .contact-kind{color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.35}
+.contact-row strong{font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+.contact-copy{flex:none;min-height:36px;border:1px solid color-mix(in srgb, var(--teal) 30%, transparent);background:color-mix(in srgb, var(--teal) 11%, transparent);color:var(--teal);font-size:12.5px;font-weight:700;border-radius:999px;padding:0 13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.contact-copy:hover{background:color-mix(in srgb, var(--teal) 18%, transparent)}
+.contact-copy.copied{background:var(--teal);border-color:transparent;color:#fff}
+.contact-copy svg{flex:none}
+@media (prefers-reduced-motion: reduce){ .contact-pop,.contact-pop.open{transition:none} .contact-copy{transition:none} }
+@media (max-width:560px){ .contact-pop{right:14px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));padding:16px;border-radius:22px} .contact-row strong{white-space:normal;word-break:break-all} }
 /* 常用工具 · 常用网站卡片网格 */
 .tools-view{display:flex;flex-direction:column;gap:16px}
 .tools-view[hidden]{display:none}
@@ -345,7 +342,7 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
 @media (max-width:1020px){ .tools-grid{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:860px){ .tools-grid{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:560px){ .tools-grid{gap:11px} .tool-card{padding:14px;border-radius:18px;gap:7px} .tool-ic{width:38px;height:38px;border-radius:11px} .tool-ic svg{width:20px;height:20px} .tool-card h4{font-size:15px} .tool-card p{font-size:12.5px} }
-@media (max-width:860px){ .grid{grid-template-columns:repeat(2,1fr)} .hero{grid-template-columns:1fr;gap:20px} .share-list{grid-template-columns:1fr} }
+@media (max-width:860px){ .grid{grid-template-columns:repeat(2,1fr)} .hero{grid-template-columns:1fr;gap:20px} }
 @media (max-width:560px){
   .grid{grid-template-columns:1fr}
   .wrap{padding:12px 12px 44px}
@@ -380,31 +377,20 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
   .reader-panel{inset:0;border-radius:0} .reader-hero{height:220px;width:92%;margin:16px auto 2px;border-radius:20px} .reader-hero.reader-hero-photo,.reader-hero:has(.photo-cover-img){height:auto;aspect-ratio:4/3} .reader-inner{padding:18px 16px 30px}
   .step-media{height:176px} .step-scene{width:84px;height:84px;border-radius:24px} .step-scene svg{width:46px;height:46px} .step-body{padding:16px}
   .contact-row strong{white-space:normal;word-break:break-all}
-  .share-info{padding:17px}
-  .share-card{padding:15px}
-  .share-demo-tag{margin-left:0}
-  .share-status{margin-left:0}
-  .share-rules{padding-left:28px}
 }
 /* 右下角悬浮组：自制在线咨询头像钮（48px）在最下，背景音乐钮（44px）在它上方，上下排列不重叠 */
 .chat-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:55;width:48px;height:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);padding:3px;transition:transform .18s ease,opacity .22s ease;animation:chatFabIn .45s ease .15s backwards}
 .chat-fab:hover{transform:scale(1.06)}
 .chat-fab:active{transform:scale(.94)}
 .chat-fab:focus-visible{outline:3px solid var(--teal2);outline-offset:3px}
-.chat-fab.is-hidden{opacity:0;transform:scale(.8);pointer-events:none}
 @keyframes chatFabIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 .chat-fab-ring{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;border:1.5px solid var(--glass-strong);box-shadow:inset 0 0 0 1px rgba(15,118,110,.12)}
 .chat-fab-ring img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .chat-online{position:absolute;top:0;right:0;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2.5px solid var(--glass-strong);box-shadow:0 2px 6px rgba(22,163,74,.45);pointer-events:none}
-.chat-fab.is-away .chat-online{background:#f59e0b;box-shadow:0 2px 6px rgba(217,119,6,.45)}
-.chat-fab.is-offline .chat-online{background:#9ca3af;box-shadow:none}
-.chat-unread{position:absolute;top:-4px;left:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;border:2px solid var(--glass-strong);font-size:11px;font-weight:800;line-height:15px;text-align:center;box-shadow:0 4px 10px rgba(229,72,77,.4);pointer-events:none}
-.chat-unread[hidden]{display:none}
 .chat-fab-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1;padding:8px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease}
 .chat-fab:hover .chat-fab-tip,.chat-fab:focus-visible .chat-fab-tip,.chat-fab.show-tip .chat-fab-tip{opacity:1;transform:translate(0,-50%)}
-.chat-fab.is-loading::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid color-mix(in srgb, var(--teal2) 30%, transparent);border-top-color:var(--teal);animation:chatFabSpin .8s linear infinite;pointer-events:none}
-@keyframes chatFabSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){ .chat-fab{animation:none;transition:none} .chat-fab:hover,.chat-fab:active{transform:none} .chat-fab-tip{transition:none} .chat-fab.is-loading::after{animation:none} }
+.chat-fab.contact-tip-showing .chat-fab-tip{opacity:0;transform:translate(6px,-50%)}
+@media (prefers-reduced-motion: reduce){ .chat-fab{animation:none;transition:none} .chat-fab:hover,.chat-fab:active{transform:none} .chat-fab-tip{transition:none} }
 @media (max-width:560px){ .chat-fab{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));width:46px;height:46px;min-height:46px} .chat-fab-tip{display:none} }
 /* 背景音乐开关 · 旋转音符按钮，位于自制聊天按钮上方 */
 .music-btn{position:fixed;right:20px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:55;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--teal);padding:0}
@@ -415,12 +401,14 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
 .music-btn.playing .music-slash{opacity:0}
 @media (prefers-reduced-motion: reduce){ .music-btn.playing .note{animation:none} .music-btn .note,.music-slash{transition:none} }
 @media (max-width:560px){ .music-btn{right:16px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));width:42px;height:42px;min-height:42px} .music-btn .note{width:20px;height:20px} }
-/* 自动播放提示气泡 · 指向音乐按钮，3 秒后自动消失 */
-.music-tip{position:fixed;right:76px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:56;max-width:calc(100vw - 100px);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;line-height:1.4;padding:9px 13px;border-radius:999px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
-.music-tip.show{opacity:1;transform:translateX(0)}
-.music-tip::after{content:"";position:absolute;right:-6px;top:50%;width:11px;height:11px;background:var(--glass-strong);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
-@media (prefers-reduced-motion: reduce){ .music-tip{transition:none} }
-@media (max-width:560px){ .music-tip{right:68px;bottom:calc(73px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));font-size:12.5px;padding:8px 12px} }
+/* 提示气泡 · 音乐气泡指向音乐按钮、联系气泡指向头像按钮，上下错开各自对齐，页面可见后弹出、停留 6 秒自动消失 */
+.music-tip,.contact-tip{position:fixed;right:76px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:56;max-width:calc(100vw - 100px);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;line-height:1.4;padding:9px 13px;border-radius:999px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
+.music-tip.show,.contact-tip.show{opacity:1;transform:translateX(0);animation:tipPop .5s cubic-bezier(.2,.9,.3,1.35)}
+@keyframes tipPop{0%{transform:translateX(16px) scale(.8)}55%{transform:translateX(-4px) scale(1.05)}100%{transform:translateX(0) scale(1)}}
+.music-tip::after,.contact-tip::after{content:"";position:absolute;right:-6px;top:50%;width:11px;height:11px;background:var(--glass-strong);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+@media (prefers-reduced-motion: reduce){ .music-tip,.contact-tip{transition:none} .music-tip.show,.contact-tip.show{animation:none} }
+.contact-tip{bottom:calc(23px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+@media (max-width:560px){ .music-tip,.contact-tip{right:68px;bottom:calc(73px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));font-size:12.5px;padding:8px 12px} .contact-tip{right:70px;bottom:calc(19px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))} }
 </style>
 </head>
 <body>
@@ -474,19 +462,19 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
         <div class="pmeta"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg></span><strong>持续更新中 · 欢迎交流</strong></div>
         <div class="pmeta"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></span><span></span><strong>冰美式 · 每天一杯</strong></div>
       </div>
-      <!-- 联系方式 -->
-      <div class="profile-contact" aria-label="联系方式">
-        <div class="profile-contact-label">联系方式 · CONTACT</div>
-        <a class="contact-row" id="profileMailLink" href="mailto:xkwceo@gmail.com" aria-label="邮箱：xkwceo@gmail.com，点击发邮件（同时复制邮箱地址）">
-          <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
-          <strong id="profileMailAddr">xkwceo@gmail.com</strong>
-          <span class="contact-action"><span id="profileMailStatus">发邮件</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-        <button type="button" class="contact-row" id="profileWechatBtn" aria-label="微信：ha41913，点击复制微信号">
-          <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 4.5c-3.2.4-5.7 2.7-5.7 5.6 0 1.6.8 3 2 4L4 17.5l3.2-1.2c.4.1.9.2 1.4.2.3 0 .6 0 .9-.1-.2-.6-.3-1.2-.3-1.8 0-3.2 2.9-5.8 6.5-5.8.4 0 .8 0 1.2.1-.8-2.6-3.6-4.4-7-4.4-.2 0-.5 0-.7 0Z"/><path d="M21.5 14.6c0-2.9-2.6-5.2-5.9-5.2s-5.9 2.3-5.9 5.2 2.6 5.2 5.9 5.2c.7 0 1.3-.1 1.9-.3l2.9 1.1-.8-2.3c1-1 1.9-2.2 1.9-3.7Z"/><path d="M7.2 8.2h.01M12 8.2h.01M13.8 13.4h.01M18 13.4h.01"/></svg></span>
-          <strong id="profileWxId">ha41913</strong>
-          <span class="contact-action" id="profileWxStatus" role="status" aria-live="polite">点击复制</span>
-        </button>
+      <div class="profile-services" aria-label="经营业务">
+        <div class="services-label">经营业务 · SERVICES</div>
+        <div class="services-grid">
+          <span class="service-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>海外账号</span>
+          <span class="service-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.4 1.4-2 2.5-2s1.9.6 2.5 2"/><path d="M14 9.5h5M14 13.5h5"/></svg>苹果ID</span>
+          <span class="service-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="m10 13-2 2 2 2M14 13l2 2-2 2"/></svg>网站搭建</span>
+          <span class="service-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M10.8 7.2 6.2 16.8M13.2 7.2l4.6 9.6M7.5 19h9"/></svg>跨境网络</span>
+          <span class="service-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>应用开发</span>
+          <span class="service-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg>私人影院</span>
+          <span class="service-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8V11c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V5.8Z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></svg>苹果证书</span>
+          <span class="service-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="m5.2 5.2 3.9 3.9M14.9 14.9l3.9 3.9M18.8 5.2l-3.9 3.9M9.1 14.9l-3.9 3.9"/></svg>疑难解决</span>
+          <span class="service-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h8M16.5 7h4M3.5 17h4M12.5 17h8"/><circle cx="14" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/></svg>定制服务</span>
+        </div>
       </div>
     </aside>
   </section>
@@ -496,49 +484,6 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
   <div class="sec-head" id="list"><h2>教学大纲</h2><p id="listHint">点开任意卡片，查看完整的图文教程</p></div>
   <div class="grid" id="grid"></div>
   <div class="empty glass" id="empty" hidden><b>暂无教程</b>这个分类下暂时还没有教程。</div>
-
-  <div class="share-view" id="shareView" hidden>
-    <section class="share-info glass" aria-label="共享账号说明">
-      <div class="share-info-head">
-        <span class="share-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16.2 4.7a3.5 3.5 0 0 1 0 6.6M21 20c-.4-2.4-1.8-4-3.8-4.7"/></svg></span>
-        <div>
-          <h3>共享账号</h3>
-          <p>更新时间：待更新（当前为示例版式，真实账号随后替换）</p>
-        </div>
-        <span class="share-demo-tag">示例 · 待替换</span>
-      </div>
-      <ul class="share-rules">
-        <li><b>仅供临时下载使用</b>：只用来在 App Store 下载需要的 App，下载完请及时退出登录。</li>
-        <li><b>不要登录 iCloud</b>：不要在「设置」里登录这个账号，只在 App Store 里登录，避免照片、通讯录同步混乱。</li>
-        <li><b>不要修改密码</b>：不要改密码、不要绑定自己的手机号、不要开启双重认证，改了大家都没法用了。</li>
-        <li><b>提示密码错误或账号被锁定</b>时先停手，等下次更新，不要反复尝试。</li>
-      </ul>
-    </section>
-    <div class="share-list">
-      <article class="share-card glass" aria-label="Shadowrocket 美区共享账号（示例）">
-        <div class="share-card-head">
-          <span class="share-app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
-          <div class="share-app-meta"><h4>Shadowrocket</h4><p>美区 · App Store 账号</p></div>
-          <span class="share-status"><i></i>可用</span>
-          <span class="share-demo">示例</span>
-        </div>
-        <div class="share-field"><span class="share-field-k">账号</span><code class="share-field-v">example@icloud.com</code><button type="button" class="share-copy" data-copy="example@icloud.com" aria-label="复制账号 example@icloud.com">复制</button></div>
-        <div class="share-field"><span class="share-field-k">密码</span><code class="share-field-v">example123</code><button type="button" class="share-copy" data-copy="example123" aria-label="复制密码 example123">复制</button></div>
-        <p class="share-card-note">示例占位卡：账号与密码均为演示内容，拿到真实条目后替换。</p>
-      </article>
-      <article class="share-card glass" aria-label="Shadowrocket 港区共享账号（示例）">
-        <div class="share-card-head">
-          <span class="share-app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
-          <div class="share-app-meta"><h4>Shadowrocket</h4><p>港区 · App Store 账号</p></div>
-          <span class="share-status"><i></i>可用</span>
-          <span class="share-demo">示例</span>
-        </div>
-        <div class="share-field"><span class="share-field-k">账号</span><code class="share-field-v">example2@icloud.com</code><button type="button" class="share-copy" data-copy="example2@icloud.com" aria-label="复制账号 example2@icloud.com">复制</button></div>
-        <div class="share-field"><span class="share-field-k">密码</span><code class="share-field-v">example123</code><button type="button" class="share-copy" data-copy="example123" aria-label="复制密码 example123">复制</button></div>
-        <p class="share-card-note">示例占位卡：账号与密码均为演示内容，拿到真实条目后替换。</p>
-      </article>
-    </div>
-  </div>
 
   <div class="tools-view" id="toolsView" hidden>
     <div class="tools-grid">
@@ -581,13 +526,43 @@ button.contact-row{font:inherit;cursor:pointer;min-height:44px}
   <span class="music-slash" aria-hidden="true"></span>
 </button>
 <div class="music-tip" id="musicTip" role="status">点击此处关闭音乐</div>
-<!-- 自制在线咨询悬浮按钮：tawk.to 默认绿色气泡已隐藏，点这个头像钮打开聊天窗 -->
-<button type="button" class="chat-fab" id="chatFab" aria-label="在线咨询，打开聊天窗口" aria-haspopup="dialog" title="在线咨询">
+<!-- 右下角悬浮联系方式：点头像按钮展开 -->
+<div class="contact-pop" id="contactPop" role="dialog" aria-label="联系方式" aria-hidden="true">
+  <div class="contact-pop-head">
+    <img class="contact-pop-avatar" src="__IMG_cad896eab5__" alt="小K的头像">
+    <div>
+      <div class="contact-pop-name">小K</div>
+      <p class="contact-pop-sub"><i aria-hidden="true"></i>在线 · 欢迎咨询</p>
+    </div>
+    <button type="button" class="contact-pop-close" id="contactPopClose" aria-label="关闭联系方式"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <p class="contact-pop-note">咨询购买请优先加QQ，微信主要用于售后服务，如您没有QQ可加微信，信任危机者勿扰，谢谢。</p>
+  <div class="contact-pop-rows">
+    <div class="contact-row">
+      <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12.3" rx="5.8" ry="7.6"/><path d="M6.4 10.8c-1.2 1-1.7 2.7-1.3 4.2M17.6 10.8c1.2 1 1.7 2.7 1.3 4.2"/><path d="M9.8 8.8h.01M14.2 8.8h.01"/><path d="m10.7 11 1.3 1.1 1.3-1.1"/><path d="M8.3 20.6h2.6M13.1 20.6h2.6"/></svg></span>
+      <span class="contact-text"><span class="contact-kind">QQ</span><strong>897878887</strong></span>
+      <button type="button" class="contact-copy" data-copy-contact="897878887" data-copy-label="QQ号" aria-label="复制QQ号 897878887"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+    </div>
+    <div class="contact-row">
+      <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 4.5c-3.2.4-5.7 2.7-5.7 5.6 0 1.6.8 3 2 4L4 17.5l3.2-1.2c.4.1.9.2 1.4.2.3 0 .6 0 .9-.1-.2-.6-.3-1.2-.3-1.8 0-3.2 2.9-5.8 6.5-5.8.4 0 .8 0 1.2.1-.8-2.6-3.6-4.4-7-4.4-.2 0-.5 0-.7 0Z"/><path d="M21.5 14.6c0-2.9-2.6-5.2-5.9-5.2s-5.9 2.3-5.9 5.2 2.6 5.2 5.9 5.2c.7 0 1.3-.1 1.9-.3l2.9 1.1-.8-2.3c1-1 1.9-2.2 1.9-3.7Z"/><path d="M7.2 8.2h.01M12 8.2h.01M13.8 13.4h.01M18 13.4h.01"/></svg></span>
+      <span class="contact-text"><span class="contact-kind">微信</span><strong>ha41913</strong></span>
+      <button type="button" class="contact-copy" data-copy-contact="ha41913" data-copy-label="微信号" aria-label="复制微信号 ha41913"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+    </div>
+    <div class="contact-row">
+      <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+      <span class="contact-text"><span class="contact-kind">邮箱</span><strong>xkwceo@gmail.com</strong></span>
+      <button type="button" class="contact-copy" data-copy-contact="xkwceo@gmail.com" data-copy-label="邮箱" aria-label="复制邮箱 xkwceo@gmail.com"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+    </div>
+  </div>
+  <p id="contactCopyStatus" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></p>
+</div>
+<!-- 自制悬浮头像按钮 -->
+<button type="button" class="chat-fab" id="chatFab" aria-label="联系方式" title="联系方式" aria-haspopup="dialog" aria-expanded="false" aria-controls="contactPop">
   <span class="chat-fab-ring"><img src="__IMG_cad896eab5__" alt="" aria-hidden="true"></span>
   <span class="chat-online" aria-hidden="true"></span>
-  <span class="chat-unread" id="chatUnread" hidden aria-hidden="true">1</span>
-  <span class="chat-fab-tip" aria-hidden="true">在线咨询</span>
+  <span class="chat-fab-tip" aria-hidden="true">联系我</span>
 </button>
+<div class="contact-tip" id="contactTip" role="status">点我联系</div>
 
 <div class="reader" id="reader" aria-hidden="true">
   <div class="reader-bg" id="readerBg"></div>
@@ -745,7 +720,7 @@ var TUTORIALS = [
      {d:"想切回自动，把【🚀 策略选择】重新选回【自动选择】即可；也可以直接选某个国家组，在该地区内自动选优。手动固定适合看视频防跳地区、或某个节点送中时手动避开；日常建议自动。"}]},
    {t:"以后怎么更新", d:"脚本有新版时，进【工具】→【进阶配置】→【脚本】刷新 flclash-override，再回配置的【扩展】里点【立即应用】。机场订阅更新不用重配，覆写会自动重新套用。"}]}
 ];
-var CATS = ["全部","Windows","Apple","Android","Ai","账号分享","常用工具"];
+var CATS = ["全部","Windows","Apple","Android","Ai","常用工具"];
 var state = {cat:"全部", q:"", favs:{}, done:{}, current:null};
 var $ = function(id){return document.getElementById(id)};
 function coverHTML(item){ if(item.cover) return '<img class="photo-cover-img" src="'+esc(item.cover.src)+'" alt="'+esc(item.cover.alt||"")+'">'; return SVG_COVERS[item.svg] || SVG_COVERS.router; }
@@ -757,19 +732,10 @@ function renderCats(){
 function filtered(){ return TUTORIALS.filter(function(t){ var okCat = state.cat==="全部"||t.cat===state.cat; var q=state.q.trim(); var okQ = !q || (t.title+t.desc+t.cat).indexOf(q)>-1; return okCat&&okQ; }); }
 function render(){
   renderCats();
-  var isShare = state.cat==="账号分享";
-  var sv = $("shareView");
-  if(sv) sv.hidden = !isShare;
   var isTools = state.cat==="常用工具";
   var tv = $("toolsView");
   if(tv) tv.hidden = !isTools;
-  $("grid").style.display = (isShare || isTools) ? "none" : "";
-  if(isShare){
-    $("countPill").textContent = "账号分享 · 示例卡片";
-    $("listHint").textContent = "共享账号仅供临时下载使用，下载完请及时退出登录";
-    $("empty").hidden = true;
-    return;
-  }
+  $("grid").style.display = isTools ? "none" : "";
   if(isTools){
     $("countPill").textContent = "常用工具 · 4 个网站";
     $("listHint").textContent = "点任意卡片，在新标签页打开对应网站";
@@ -1018,98 +984,6 @@ render();
       document.body.removeChild(ta);
     }
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); }else{ fallback(); }
-  });
-})();
-</script>
-<script>
-(function(){
-  // 账号分享：账号 / 密码行的「复制」按钮，复制 data-copy 的内容并给出可见反馈
-  var view = document.getElementById("shareView");
-  if(!view) return;
-  view.addEventListener("click", function(e){
-    var btn = e.target.closest ? e.target.closest("[data-copy]") : null;
-    if(!btn) return;
-    var text = btn.getAttribute("data-copy") || "";
-    if(!text) return;
-    if(btn.getAttribute("data-busy")==="1") return;
-    btn.setAttribute("data-busy","1");
-    var old = "复制";
-    function done(){
-      btn.textContent = "已复制 ✓";
-      setTimeout(function(){ btn.textContent = old; btn.removeAttribute("data-busy"); }, 2200);
-    }
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); done(); }
-      catch(err){ btn.textContent = "复制失败"; setTimeout(function(){ btn.textContent = old; btn.removeAttribute("data-busy"); }, 2200); }
-      document.body.removeChild(ta);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, fallback);
-    }else{ fallback(); }
-  });
-})();
-</script>
-<script>
-(function(){
-  var btn = document.getElementById("profileWechatBtn");
-  var status = document.getElementById("profileWxStatus");
-  var wxId = document.getElementById("profileWxId");
-  if(!btn || !wxId) return;
-  var timer = null;
-  btn.addEventListener("click", function(){
-    var text = wxId.textContent.trim();
-    function done(){
-      if(!status) return;
-      status.textContent = "已复制 ✓";
-      clearTimeout(timer);
-      timer = setTimeout(function(){ status.textContent = "点击复制"; }, 2200);
-    }
-    function fail(){ if(status) status.textContent = "复制失败，请长按微信号"; }
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); done(); }
-      catch(err){ fail(); }
-      document.body.removeChild(ta);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, fallback);
-    }else{ fallback(); }
-  });
-})();
-</script>
-<script>
-(function(){
-  // 邮箱行：mailto 在部分 WebView / 沙盒环境里会被静默拦截，点了一点反应都没有。
-  // 这里不拦截链接本身（能调起邮件客户端的环境照常调起），同时把邮箱地址复制一份并给出可见反馈，保证点击一定有结果。
-  var link = document.getElementById("profileMailLink");
-  var status = document.getElementById("profileMailStatus");
-  var addr = document.getElementById("profileMailAddr");
-  if(!link || !addr) return;
-  var timer = null;
-  function show(msg){
-    if(!status) return;
-    status.textContent = msg;
-    clearTimeout(timer);
-    timer = setTimeout(function(){ status.textContent = "发邮件"; }, 2200);
-  }
-  link.addEventListener("click", function(){
-    var text = addr.textContent.trim();
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); show("地址已复制 ✓"); }
-      catch(err){ show("地址见左侧"); }
-      document.body.removeChild(ta);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ show("地址已复制 ✓"); }, fallback);
-    }else{ fallback(); }
   });
 })();
 </script>
@@ -1367,151 +1241,149 @@ render();
   setUI(false);
   tryAutoPlay();
 
-  /* 提示气泡：每次打开页面显示一次，3 秒后自动淡出；不拦截点击 */
-  var tipTimer = null, tipGoneTimer = null;
+  /* 提示气泡：每次打开/刷新网页都弹一次，不用 localStorage/sessionStorage 记已显示。
+     等页面真正可见后再弹出（后台预加载时不计时，免得打开时已经消失），停留 6 秒自动淡出；不拦截点击。
+     气泡元素不删除：浏览器从缓存恢复页面（返回/重开）时脚本不重跑，靠 pageshow 重新弹一次。 */
+  var tipTimer = null, tipShowTimer = null, tipDismissed = false;
   function hideTip(){
+    if(!tip || tipDismissed) return;
+    tipDismissed = true;
+    if(tipShowTimer){ clearTimeout(tipShowTimer); tipShowTimer = null; }
+    if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; }
+    tip.classList.remove("show");
+  }
+  function showTip(){
+    if(!tip || tipDismissed || document.hidden) return;
+    void tip.offsetWidth; /* 强制重排，让淡入过渡生效（不用 rAF，后台时 rAF 会被暂停） */
+    tip.classList.add("show");
+    tipTimer = setTimeout(hideTip, 6000);
+  }
+  function scheduleTip(){
+    if(!tip || tipDismissed || document.hidden || tip.classList.contains("show")) return;
+    if(tipShowTimer) clearTimeout(tipShowTimer);
+    tipShowTimer = setTimeout(showTip, 800);
+  }
+  function popTipEachOpen(){
     if(!tip) return;
+    tipDismissed = false;
+    if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; }
+    tip.classList.remove("show");
+    scheduleTip();
+  }
+  if(tip){
+    document.addEventListener("visibilitychange", scheduleTip);
+    window.addEventListener("pageshow", popTipEachOpen);
+    scheduleTip();
+  }
+})();
+</script>
+<script>
+/* 右下角悬浮联系方式弹窗：点头像展开/收起，点卡片外或按 Esc 关闭，每项可一键复制 */
+(function(){
+  var fab = document.getElementById("chatFab");
+  var pop = document.getElementById("contactPop");
+  if(!fab || !pop) return;
+  var closeBtn = document.getElementById("contactPopClose");
+  var status = document.getElementById("contactCopyStatus");
+  var tip = document.getElementById("contactTip");
+  var tipTimer = null, tipGoneTimer = null, tipShowTimer = null, tipDismissed = false;
+  function hideTip(){
+    if(!tip || tipDismissed) return;
+    tipDismissed = true;
+    if(tipShowTimer){ clearTimeout(tipShowTimer); tipShowTimer = null; }
     if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; }
     tip.classList.remove("show");
     if(tipGoneTimer) clearTimeout(tipGoneTimer);
-    tipGoneTimer = setTimeout(function(){ if(tip && tip.parentNode) tip.parentNode.removeChild(tip); tip = null; }, 400);
+    tipGoneTimer = setTimeout(function(){
+      tipGoneTimer = null;
+      fab.classList.remove("contact-tip-showing");
+    }, 400);
+  }
+  function isOpen(){ return pop.classList.contains("open"); }
+  function setOpen(open){
+    if(open) hideTip();
+    pop.classList.toggle("open", open);
+    pop.setAttribute("aria-hidden", open ? "false" : "true");
+    fab.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  fab.addEventListener("click", function(e){
+    e.stopPropagation();
+    setOpen(!isOpen());
+  });
+  if(closeBtn) closeBtn.addEventListener("click", function(){ setOpen(false); fab.focus(); });
+  document.addEventListener("click", function(e){
+    if(!isOpen()) return;
+    if(pop.contains(e.target) || fab.contains(e.target)) return;
+    setOpen(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && isOpen()){ setOpen(false); fab.focus(); }
+  });
+  /* 提示气泡：每次打开/刷新网页都弹一次，不用 localStorage/sessionStorage 记已显示。
+     等页面真正可见后再弹出（后台预加载时不计时），停留 6 秒自动淡出。
+     气泡元素不删除：浏览器从缓存恢复页面（返回/重开）时脚本不重跑，靠 pageshow 重新弹一次。 */
+  function showTip(){
+    if(!tip || tipDismissed || document.hidden) return;
+    void tip.offsetWidth; /* 强制重排，让淡入过渡生效（不用 rAF，后台时 rAF 会被暂停） */
+    tip.classList.add("show");
+    tipTimer = setTimeout(hideTip, 6000);
+  }
+  function scheduleTip(){
+    if(!tip || tipDismissed || document.hidden || tip.classList.contains("show")) return;
+    if(tipShowTimer) clearTimeout(tipShowTimer);
+    tipShowTimer = setTimeout(showTip, 800);
+  }
+  function popTipEachOpen(){
+    if(!tip) return;
+    tipDismissed = false;
+    if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; }
+    if(tipGoneTimer){ clearTimeout(tipGoneTimer); tipGoneTimer = null; }
+    tip.classList.remove("show");
+    fab.classList.add("contact-tip-showing");
+    scheduleTip();
   }
   if(tip){
-    /* 下一帧再加 show 类，让淡入过渡生效 */
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(tip) tip.classList.add("show"); }); });
-    tipTimer = setTimeout(hideTip, 3000);
+    fab.classList.add("contact-tip-showing");
+    document.addEventListener("visibilitychange", scheduleTip);
+    window.addEventListener("pageshow", popTipEachOpen);
+    scheduleTip();
   }
-})();
-</script>
-<!--Start of Tawk.to Script · 自制悬浮按钮版：隐藏默认绿色气泡，用右下角头像钮打开聊天窗-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-  var fab = document.getElementById("chatFab");
-  var badge = document.getElementById("chatUnread");
-  var DIRECT_CHAT = "https://tawk.to/chat/6b219847ecb0604407a0d44a/1k9tjlmal";
-  var tawkReady = false;    /* onLoad 已触发 */
-  var scriptFailed = false; /* embed 脚本加载失败（断网/被拦截） */
-  var chatOpen = false;     /* 聊天窗处于展开状态 */
-  var hasOpened = false;    /* 访客打开过聊天窗（之后客服消息才计未读，自动问候不算） */
-  var pendingOpen = false;  /* 未加载完时点了按钮，等就绪后自动打开 */
-  var unread = 0;
-  var pollTimer = null, pollDeadline = 0, watchdogTimer = null;
-
-  function setBadge(){
-    if(!badge) return;
-    if(unread > 0){ badge.textContent = unread > 9 ? "9+" : String(unread); badge.hidden = false; }
-    else { badge.hidden = true; }
-    if(fab) fab.setAttribute("aria-label", unread > 0 ? "在线咨询，有 " + unread + " 条未读消息，打开聊天窗口" : "在线咨询，打开聊天窗口");
-  }
-  function showFab(){ if(fab) fab.classList.remove("is-hidden"); }
-  function hideFab(){ if(fab) fab.classList.add("is-hidden"); }
-  function setLoading(on){
-    if(!fab) return;
-    fab.classList.toggle("is-loading", !!on);
-    if(on) fab.setAttribute("aria-busy", "true"); else fab.removeAttribute("aria-busy");
-  }
-  function hideDefaultBubble(){
-    try{ if(typeof Tawk_API.hideWidget === "function") Tawk_API.hideWidget(); }catch(e){}
-  }
-  function canOpen(){ return typeof Tawk_API.maximize === "function"; }
-
-  function openChat(){
-    pendingOpen = false;
-    setLoading(false);
-    if(fab) fab.classList.remove("show-tip");
-    hasOpened = true;
-    unread = 0; setBadge();
-    hideFab(); /* 先藏起自制钮，避免和展开的聊天窗叠在一起 */
-    try{
-      Tawk_API.maximize();
-    }catch(e){
-      showFab();
-      window.open(DIRECT_CHAT, "_blank", "noopener");
-      return;
-    }
-    /* 兜底：若聊天窗迟迟没展开（onChatMaximized 未触发），把按钮还回来，别让入口消失 */
-    if(watchdogTimer) clearTimeout(watchdogTimer);
-    watchdogTimer = setTimeout(function(){ if(!chatOpen) showFab(); }, 1600);
-  }
-
-  function stopPolling(){
-    if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
-  }
-  function giveUpWaiting(){
-    /* 等太久还没加载出来：改走直接聊天链接；若弹窗被浏览器拦下，下次点击直接跳链接 */
-    stopPolling();
-    pendingOpen = false;
-    setLoading(false);
-    scriptFailed = true;
-    var win = window.open(DIRECT_CHAT, "_blank", "noopener");
-    if(!win && fab) fab.classList.add("show-tip");
-  }
-  function waitThenOpen(){
-    pendingOpen = true;
-    setLoading(true);
-    pollDeadline = Date.now() + 12000;
-    stopPolling();
-    pollTimer = setInterval(function(){
-      if(canOpen()){ stopPolling(); if(pendingOpen) openChat(); }
-      else if(Date.now() > pollDeadline){ giveUpWaiting(); }
-    }, 300);
-  }
-
-  if(fab){
-    fab.addEventListener("click", function(){
-      if(scriptFailed && !canOpen()){ window.open(DIRECT_CHAT, "_blank", "noopener"); return; }
-      if(canOpen()) openChat();
-      else waitThenOpen(); /* tawk 还没加载完：转圈等待，就绪后自动打开 */
+  Array.prototype.forEach.call(pop.querySelectorAll("[data-copy-contact]"), function(btn){
+    var label = btn.querySelector("span");
+    var timer = null;
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy-contact") || "";
+      var kind = btn.getAttribute("data-copy-label") || "联系方式";
+      function done(){
+        btn.classList.add("copied");
+        if(label) label.textContent = "已复制 ✓";
+        if(status) status.textContent = kind + "已复制";
+        clearTimeout(timer);
+        timer = setTimeout(function(){
+          btn.classList.remove("copied");
+          if(label) label.textContent = "复制";
+          if(status) status.textContent = "";
+        }, 2200);
+      }
+      function fail(){
+        if(label) label.textContent = "复制失败";
+        if(status) status.textContent = kind + "复制失败，请长按复制";
+        clearTimeout(timer);
+        timer = setTimeout(function(){ if(label) label.textContent = "复制"; }, 2200);
+      }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); done(); }catch(err){ fail(); }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      }else{ fallback(); }
     });
-  }
-
-  /* 以下回调必须在 embed 脚本加载前挂好 */
-  Tawk_API.onLoad = function(){
-    tawkReady = true;
-    hideDefaultBubble();
-    if(pendingOpen && canOpen()){ stopPolling(); openChat(); }
-  };
-  Tawk_API.onChatMaximized = function(){
-    chatOpen = true;
-    hasOpened = true;
-    unread = 0; setBadge();
-    setLoading(false);
-    hideFab();
-  };
-  Tawk_API.onChatMinimized = function(){
-    chatOpen = false;
-    showFab();
-    hideDefaultBubble(); /* 最小化后别让默认绿色气泡冒出来 */
-  };
-  Tawk_API.onChatEnded = function(){
-    chatOpen = false;
-    showFab();
-    hideDefaultBubble();
-  };
-  Tawk_API.onChatMessageAgent = function(){
-    if(chatOpen || !hasOpened) return;
-    unread += 1;
-    setBadge();
-  };
-  Tawk_API.onStatusChange = function(status){
-    if(!fab) return;
-    fab.classList.toggle("is-away", status === "away");
-    fab.classList.toggle("is-offline", status === "offline");
-  };
-
-  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-  s1.async=true;
-  s1.src='https://embed.tawk.to/6b219847ecb0604407a0d44a/1k9tjlmal';
-  s1.charset='UTF-8';
-  s1.setAttribute('crossorigin','*');
-  s1.onerror=function(){
-    scriptFailed = true;
-    if(pendingOpen) giveUpWaiting();
-  };
-  s0.parentNode.insertBefore(s1,s0);
+  });
 })();
 </script>
-<!--End of Tawk.to Script-->
 <script src="assets/imgs-0.js"></script><script src="assets/imgs-1.js"></script><script src="assets/imgs-2.js"></script><script src="assets/imgs-3.js"></script><script src="assets/imgs-4.js"></script><script src="assets/imgs-5.js"></script><script>(function(){function fix(){var m=window.__IMGS||{};document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])im.src=m[mm[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])el.setAttribute('style',s.replace(mm[0],m[mm[1]]));});}window.__fixImgs=fix;fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});})();</script></body>
 </html>
