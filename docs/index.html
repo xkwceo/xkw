@@ -7,6 +7,9 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' fill='%23fff' font-family='Arial' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='48' cy='16' r='4' fill='%237FD1C0'/%3E%3C/svg%3E"/>
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' fill='%23fff' font-family='Arial' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='48' cy='16' r='4' fill='%237FD1C0'/%3E%3C/svg%3E"/>
 <title>小K技术分享-教程网</title>
+<link rel="preload" as="image" href="__IMG_cad896eab5__" fetchpriority="high">
+<link rel="preload" as="image" href="__IMG_4d9064654a__" fetchpriority="high">
+<link rel="preload" as="image" href="__IMG_0853a4eafe__" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -409,7 +412,26 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
 @media (prefers-reduced-motion: reduce){ .music-tip,.contact-tip{transition:none} .music-tip.show,.contact-tip.show{animation:none} }
 .contact-tip{bottom:calc(23px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
 @media (max-width:560px){ .music-tip,.contact-tip{right:68px;bottom:calc(73px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));font-size:12.5px;padding:8px 12px} .contact-tip{right:70px;bottom:calc(19px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))} }
+
+/* 图片骨架占位：青瓷色块 + 微光扫过，加载完成后图片淡入；未就绪/占位 src 时保持骨架，不露破图图标 */
+:root{--skel-a:#d3e9e1;--skel-b:#eef7f2;--skel-c:#c6e2d7;--skel-shine:rgba(255,255,255,.55)}
+@media (prefers-color-scheme: dark){:root{--skel-a:#17322d;--skel-b:#1e4039;--skel-c:#122a26;--skel-shine:rgba(255,255,255,.14)}}
+.skel{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--skel-a),var(--skel-b) 48%,var(--skel-c))}
+.skel::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent 22%,var(--skel-shine) 50%,transparent 78%);transform:translateX(-100%);animation:skelShimmer 1.5s ease-in-out infinite;transition:opacity .4s ease}
+.step-media-photo.skel::after{display:block;width:auto;height:auto;border-radius:0}
+.skel.is-loaded::after{opacity:0;animation:none}
+@keyframes skelShimmer{to{transform:translateX(100%)}}
+img.skel-img{opacity:0;transition:opacity .45s ease}
+img.skel-img.is-loaded{opacity:1}
+img.skel-img.no-fade{transition:none}
+.avatar-wrap{width:84px;height:84px;flex:none;border-radius:50%;border:3px solid var(--glass-strong);box-shadow:0 8px 20px rgba(15,118,110,.28)}
+.avatar-wrap .avatar{width:100%;height:100%;border:0;box-shadow:none;background:transparent}
+.contact-avatar-wrap{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--glass-strong);box-shadow:0 6px 16px rgba(15,118,110,.25)}
+.contact-avatar-wrap .contact-pop-avatar{width:100%;height:100%;border:0;box-shadow:none;background:transparent}
+@media (max-width:560px){.avatar-wrap{width:72px;height:72px}}
+@media (prefers-reduced-motion: reduce){.skel::after{animation:none;transform:none;background:none}img.skel-img{transition:none}}
 </style>
+<noscript><style>img.skel-img{opacity:1}.skel::after{display:none}</style></noscript>
 </head>
 <body>
 <div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -430,7 +452,7 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
       <h1 class="proj-title"><span class="proj-title-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 5v14M17 5v14M7 9l2.5-4M17 9l2.5-4M7 15l2.5 4M17 15l2.5 4"/></svg></span>私人影视库搭建</h1>
       <div class="proj-list">
         <article class="proj" aria-label="私人影视库搭建项目">
-          <span class="proj-cover proj-cover-photo"><img src="__IMG_fbc2c10ca2__" alt="私人家庭影院：大幕布投影、吊装投影机与两排皮质影院座椅"/><span class="proj-badge">独立影音室 · 已完工</span></span>
+          <span class="proj-cover proj-cover-photo skel"><img class="skel-img" src="__IMG_fbc2c10ca2__" alt="私人家庭影院：大幕布投影、吊装投影机与两排皮质影院座椅" loading="lazy" decoding="async"/><span class="proj-badge">独立影音室 · 已完工</span></span>
           <span class="proj-body">
             <span class="proj-head"><h3><span class="seg">全球影音 ·</span><span class="seg">一站管理 ·</span><span class="seg">私人影院</span></h3></span>
             <span class="proj-desc" style="display:block">打造属于自己的全球私人影音娱乐中心：全球影视资源一站汇聚、统一管理，海量片源随时畅享，让每一块屏幕都成为你的私人影院；全天24小时自动化同步，超前点播等均可观看</span>
@@ -447,7 +469,7 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
     <aside class="profile" aria-label="个人简介">
       <div class="profile-label">个人简介 · ABOUT ME</div>
       <div class="profile-head">
-        <img class="avatar" src="__IMG_cad896eab5__" alt="小K的头像"/>
+        <span class="avatar-wrap skel"><img class="avatar skel-img" src="__IMG_cad896eab5__" alt="小K的头像" fetchpriority="high" decoding="async"/></span>
         <div>
           <h3 class="code-name" id="codeName"><span class="code-syntax"><span class="kw">const</span> nickname = &quot;</span><span class="typed-slot"><span class="typed-ghost" id="typedGhost" aria-hidden="true">你好，我是小K</span><span id="typedName" data-text="你好，我是小K">你好，我是小K</span></span><span class="code-syntax">&quot;;</span><span class="code-cursor" aria-hidden="true"></span></h3>
           <p class="profile-role"><i></i>网络技术栈 · 开发应用 Web网页</p>
@@ -529,7 +551,7 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
 <!-- 右下角悬浮联系方式：点头像按钮展开 -->
 <div class="contact-pop" id="contactPop" role="dialog" aria-label="联系方式" aria-hidden="true">
   <div class="contact-pop-head">
-    <img class="contact-pop-avatar" src="__IMG_cad896eab5__" alt="小K的头像">
+    <span class="contact-avatar-wrap skel"><img class="contact-pop-avatar skel-img" src="__IMG_cad896eab5__" alt="小K的头像" loading="lazy" decoding="async"></span>
     <div>
       <div class="contact-pop-name">小K</div>
       <p class="contact-pop-sub"><i aria-hidden="true"></i>在线 · 欢迎咨询</p>
@@ -558,7 +580,7 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
 </div>
 <!-- 自制悬浮头像按钮 -->
 <button type="button" class="chat-fab" id="chatFab" aria-label="联系方式" title="联系方式" aria-haspopup="dialog" aria-expanded="false" aria-controls="contactPop">
-  <span class="chat-fab-ring"><img src="__IMG_cad896eab5__" alt="" aria-hidden="true"></span>
+  <span class="chat-fab-ring skel"><img class="skel-img" src="__IMG_cad896eab5__" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
   <span class="chat-online" aria-hidden="true"></span>
   <span class="chat-fab-tip" aria-hidden="true">联系我</span>
 </button>
@@ -602,6 +624,64 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
   <div class="lb-bottom"><b>双指捏合</b> 放大 / 缩小 · <b>双击</b> 放大 · 拖动查看细节 · 点背景或 ✕ 关闭</div>
 </div>
 <script>
+/* 图片骨架：加载完成才淡入；占位/未就绪/加载失败时保持青瓷骨架，不露破图图标 */
+(function(){
+  function ready(img){ return img.complete && img.naturalWidth>1 && img.naturalHeight>1; }
+  function mark(img, instant){
+    if(instant) img.classList.add("no-fade");
+    img.classList.add("is-loaded");
+    var box = img.closest ? img.closest(".skel") : null;
+    if(box) box.classList.add("is-loaded");
+  }
+  function unmark(img){
+    img.classList.remove("is-loaded","no-fade");
+    var box = img.closest ? img.closest(".skel") : null;
+    if(box) box.classList.remove("is-loaded");
+  }
+  function check(img){
+    if(ready(img)){ mark(img, true); return; }
+    if(img.__skelWatched) return;
+    img.__skelWatched = true;
+    img.addEventListener("load", function(){ if(ready(img)) mark(img,false); });
+    if(img.decode) img.decode().then(function(){ if(ready(img)) mark(img,false); }, function(){});
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    if(root.tagName==="IMG" && root.classList.contains("skel-img")) check(root);
+    Array.prototype.forEach.call(root.querySelectorAll("img.skel-img"), check);
+  }
+  document.addEventListener("load", function(e){
+    var t=e.target;
+    if(t && t.tagName==="IMG" && t.classList.contains("skel-img") && ready(t)) mark(t,false);
+  }, true);
+  /* error 时什么都不做：图片保持透明，骨架继续显示 */
+  if(window.MutationObserver){
+    var mo = new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        if(m.type==="attributes"){
+          var img=m.target;
+          if(img.tagName==="IMG" && img.classList.contains("skel-img")){
+            img.__skelWatched = false;
+            if(ready(img)) mark(img,false); else { unmark(img); check(img); }
+          }
+        }else{
+          Array.prototype.forEach.call(m.addedNodes, scan);
+        }
+      });
+    });
+    mo.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
+  }
+  window.__skelScan = function(){ scan(document); };
+  window.addEventListener("load", function(){ scan(document); });
+  /* 兜底轮询：任何情况下图已就绪却没收到事件，也能淡入；全部就绪或约 30 秒后停止 */
+  var tries = 0;
+  var timer = setInterval(function(){
+    tries++;
+    var pending = document.querySelectorAll("img.skel-img:not(.is-loaded)");
+    Array.prototype.forEach.call(pending, check);
+    if(!pending.length || tries>60) clearInterval(timer);
+  }, 500);
+})();
 var SVG_COVERS = {
   router: '<div class="svg-cover" style="background:linear-gradient(135deg,#0f766e,#2dd4bf)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="18" height="7" rx="2"/><path d="M7 15.5h.01M6 12V7M18 12V7"/><path d="M3.5 5.5a12 12 0 0 1 17 0M6.2 8.2a8 8 0 0 1 11.6 0"/></svg></div>',
   dns: '<div class="svg-cover" style="background:linear-gradient(135deg,#155e75,#38bdf8)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg></div>',
@@ -640,7 +720,7 @@ function linkHTML(link){
   return '<div class="step-link"><a href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer">'+esc(link.label)+'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>';
 }
 function photoHTML(im){
-  return '<div class="step-media step-media-photo'+(im.wide?' step-media-photo-land':'')+'" role="button" tabindex="0" aria-label="点击查看大图：'+esc(im.alt)+'"><img src="'+esc(im.src)+'" width="'+im.w+'" height="'+im.h+'" style="aspect-ratio:'+im.w+'/'+im.h+'" alt="'+esc(im.alt)+'" loading="lazy" data-lightbox="1"><span class="photo-zoom-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v6M8 11h6"/></svg>点击查看大图</span></div>';
+  return '<div class="step-media step-media-photo skel'+(im.wide?' step-media-photo-land':'')+'" role="button" tabindex="0" aria-label="点击查看大图：'+esc(im.alt)+'"><img class="skel-img" src="'+esc(im.src)+'" width="'+im.w+'" height="'+im.h+'" style="aspect-ratio:'+im.w+'/'+im.h+'" alt="'+esc(im.alt)+'" loading="lazy" decoding="async" data-lightbox="1"><span class="photo-zoom-hint" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v6M8 11h6"/></svg>点击查看大图</span></div>';
 }
 function photosHTML(imgs){
   if(!imgs || !imgs.length) return "";
@@ -723,7 +803,7 @@ var TUTORIALS = [
 var CATS = ["全部","Windows","Apple","Android","Ai","常用工具"];
 var state = {cat:"全部", q:"", favs:{}, done:{}, current:null};
 var $ = function(id){return document.getElementById(id)};
-function coverHTML(item){ if(item.cover) return '<img class="photo-cover-img" src="'+esc(item.cover.src)+'" alt="'+esc(item.cover.alt||"")+'">'; return SVG_COVERS[item.svg] || SVG_COVERS.router; }
+function coverHTML(item, prio){ if(item.cover) return '<img class="photo-cover-img skel-img" src="'+esc(item.cover.src)+'" alt="'+esc(item.cover.alt||"")+'" '+(prio?'fetchpriority="high"':'loading="lazy"')+' decoding="async">'; return SVG_COVERS[item.svg] || SVG_COVERS.router; }
 function metaHTML(item){ return '<div class="meta"><span class="cat-lab">'+item.cat+'</span><span>'+item.level+'</span><span>约 '+item.mins+' 分钟</span><span>'+item.steps.length+' 步</span>'+((item.id===3||item.id===4)?'<span class="lock-tag">密码访问</span>':'')+'</div>'; }
 function renderCats(){
   $("cats").innerHTML = CATS.map(function(c){ return '<button type="button" class="cat'+(state.cat===c?" active":"")+'" data-cat="'+c+'">'+c+'</button>'; }).join("");
@@ -759,7 +839,7 @@ function render(){
   }
   $("grid").innerHTML = list.map(function(t){
     var fav = state.favs[t.id];
-    return '<article class="card glass"><div class="c-cover">'+coverHTML(t)+'<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+t.id+'" aria-label="收藏这篇教程"><svg width="19" height="19" viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button></div><div class="c-body">'+metaHTML(t)+'<h3>'+t.title+'</h3><p class="desc">'+t.desc+'</p><div class="foot">'+(state.done[t.id]?'<span class="done-tag">已完成 ✓</span>':'<span></span>')+'<button type="button" class="btn btn-ghost" data-open="'+t.id+'" style="min-height:40px;padding:0 16px;font-size:14px">查看教程</button></div></div></article>';
+    return '<article class="card glass"><div class="c-cover skel">'+coverHTML(t,true)+'<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+t.id+'" aria-label="收藏这篇教程"><svg width="19" height="19" viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button></div><div class="c-body">'+metaHTML(t)+'<h3>'+t.title+'</h3><p class="desc">'+t.desc+'</p><div class="foot">'+(state.done[t.id]?'<span class="done-tag">已完成 ✓</span>':'<span></span>')+'<button type="button" class="btn btn-ghost" data-open="'+t.id+'" style="min-height:40px;padding:0 16px;font-size:14px">查看教程</button></div></div></article>';
   }).join("");
   bindCards();
 }
@@ -859,7 +939,7 @@ function openReader(id){
   if(!isTutorialUnlocked(id)){ showLockGate(id); return; }
   state.current=t;
   $("readerContent").innerHTML =
-    '<div class="reader-hero">'+coverHTML(t)+'</div><div class="reader-inner">'+metaHTML(t)+'<h2>'+t.title+'</h2><p class="intro">'+t.intro+'</p>'+
+    '<div class="reader-hero skel">'+coverHTML(t)+'</div><div class="reader-inner">'+metaHTML(t)+'<h2>'+t.title+'</h2><p class="intro">'+t.intro+'</p>'+
     ((t.needs && t.needs.length) || t.prep ? '<div class="box"><h4>开始前准备</h4>'+(t.needs && t.needs.length ? '<ul>'+t.needs.map(function(n){return '<li>'+n+'</li>'}).join("")+'</ul>' : '')+(t.prep ? '<p class="prep-sub">'+t.prep.t+'</p><ul>'+t.prep.bullets.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul>' : '')+'</div>' : '')+
     '<div class="steps">'+t.steps.map(function(s,i){ var hasSubs=!!(s.subs&&s.subs.length); return '<div class="step'+(hasSubs?' step-has-subs':'')+'">'+stepVisual(t,i)+'<div class="step-body"><div class="step-num">'+(i+1)+'</div><div class="step-main"><h4>'+s.t+'</h4>'+subsMetaHTML(s)+(s.d?'<p>'+richText(s.d)+'</p>':'')+(s.bullets?'<ul class="step-bullets">'+s.bullets.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul>':'')+(hasSubs?'':copyLinkHTML(s))+codeHTML(s.code)+linkHTML(s.link)+(s.tip?'<div class="tip">'+s.tip+'</div>':'')+'</div></div>'+(hasSubs?subsHTML(s):photosHTML(s.imgs))+'</div>'; }).join("")+'</div>'+
     '<div class="reader-actions"><button type="button" class="btn btn-primary" id="doneBtn">'+(state.done[t.id]?"已完成 ✓ 再点取消":"我做完了，标记完成")+'</button>'+(TUTORIALS.length>1?'<button type="button" class="btn btn-ghost" id="nextBtn">下一篇 →</button>':'')+'</div></div>';
@@ -1384,6 +1464,7 @@ render();
     });
   });
 })();
+if(window.__skelScan) window.__skelScan();
 </script>
-<script src="assets/imgs-0.js"></script><script src="assets/imgs-1.js"></script><script src="assets/imgs-2.js"></script><script src="assets/imgs-3.js"></script><script src="assets/imgs-4.js"></script><script src="assets/imgs-5.js"></script><script>(function(){function fix(){var m=window.__IMGS||{};document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])im.src=m[mm[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])el.setAttribute('style',s.replace(mm[0],m[mm[1]]));});}window.__fixImgs=fix;fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});})();</script></body>
+<script src="assets/imgs-0.js"></script><script defer src="assets/imgs-1.js"></script><script defer src="assets/imgs-2.js"></script><script defer src="assets/imgs-3.js"></script><script defer src="assets/imgs-4.js"></script><script defer src="assets/imgs-5.js"></script><script defer src="assets/imgs-6.js"></script><script>(function(){function fix(){var m=window.__IMGS||{};document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])im.src=m[mm[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])el.setAttribute('style',s.replace(mm[0],m[mm[1]]));});}window.__fixImgs=fix;fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});window.addEventListener('load',fix);})();</script></body>
 </html>
