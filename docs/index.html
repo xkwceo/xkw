@@ -306,29 +306,36 @@ a{color:inherit}
 .step-link a svg{flex:none}
 .reader-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
-/* 右下角悬浮联系方式弹窗：锚定头像按钮上方展开，展开时临时盖住音乐按钮，关闭后恢复 */
-.contact-pop{position:fixed;right:18px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:57;width:min(320px,calc(100vw - 28px));max-height:calc(100dvh - 110px);overflow-y:auto;border-radius:24px;padding:18px;background:var(--glass-strong);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.96);transform-origin:calc(100% - 24px) 100%;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.3,1.15),visibility 0s linear .28s}
-.contact-pop.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.3,1.15),visibility 0s}
-.contact-pop-head{display:flex;align-items:center;gap:12px}
-.contact-pop-avatar{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;object-position:center;display:block;border:2px solid var(--glass-strong);box-shadow:0 6px 16px rgba(15,118,110,.25);background:#fff}
-.contact-pop-name{font-size:17px;font-weight:900;line-height:1.3}
-.contact-pop-sub{margin-top:2px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;line-height:1.4}
-.contact-pop-sub i{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-.contact-pop-close{margin-left:auto;width:36px;height:36px;min-height:36px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--glass2);display:grid;place-items:center;color:var(--muted)}
-.contact-pop-close:hover{color:var(--ink);background:var(--glass)}
-.contact-pop-note{margin-top:13px;font-size:12px;line-height:1.65;color:var(--muted);background:color-mix(in srgb, var(--teal) 8%, transparent);border:1px solid color-mix(in srgb, var(--teal) 16%, transparent);border-radius:12px;padding:9px 11px}
-.contact-pop-rows{margin-top:10px;display:flex;flex-direction:column;gap:9px}
-.contact-row{display:flex;align-items:center;gap:10px;width:100%;font-size:14px;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:9px 10px 9px 12px;color:var(--ink);text-align:left}
-.contact-row .ic{width:32px;height:32px;flex:none;border-radius:10px;background:color-mix(in srgb, var(--teal) 13%, transparent);color:var(--teal);display:grid;place-items:center}
-.contact-row .contact-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.contact-row .contact-kind{color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.35}
-.contact-row strong{font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
-.contact-copy{flex:none;min-height:36px;border:1px solid color-mix(in srgb, var(--teal) 30%, transparent);background:color-mix(in srgb, var(--teal) 11%, transparent);color:var(--teal);font-size:12.5px;font-weight:700;border-radius:999px;padding:0 13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease}
-.contact-copy:hover{background:color-mix(in srgb, var(--teal) 18%, transparent)}
-.contact-copy.copied{background:var(--teal);border-color:transparent;color:#fff}
-.contact-copy svg{flex:none}
-@media (prefers-reduced-motion: reduce){ .contact-pop,.contact-pop.open{transition:none} .contact-copy{transition:none} }
-@media (max-width:560px){ .contact-pop{right:14px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));padding:16px;border-radius:22px} .contact-row strong{white-space:normal;word-break:break-all} }
+/* 右下角在线客服聊天面板：点头像按钮展开，定版清新绿样式，展开时临时盖住音乐按钮，关闭后恢复 */
+.svc-pop{position:fixed;right:18px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:57;width:min(340px,calc(100vw - 28px));max-height:calc(100dvh - 110px);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#1f2937;box-shadow:0 18px 44px rgba(20,60,40,.22);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.96);transform-origin:calc(100% - 24px) 100%;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.3,1.15),visibility 0s linear .28s}
+.svc-pop.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.3,1.15),visibility 0s}
+.svc-banner{background:linear-gradient(130deg,#059669,#07c160 60%,#34d399);color:#fff;padding:20px 16px 18px;text-align:center;position:relative;flex:none}
+.svc-toprow{display:flex;flex-direction:column;align-items:center;gap:6px}
+.svc-ava{width:58px;height:58px;border-radius:50%;background:#fff;position:relative;flex:none;border:2px solid rgba(255,255,255,.9)}
+.svc-ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.svc-dot{position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.svc-name{font-weight:700;font-size:14.5px}
+.svc-sub{font-size:11px;opacity:.9;display:flex;align-items:center;justify-content:center;gap:5px;margin:0}
+.svc-odot{width:9px;height:9px;border-radius:50%;background:#22c55e;border:1.5px solid #fff;flex:none}
+.svc-mail{display:inline-flex;align-items:center;gap:5px;margin-top:5px;font-size:11.5px;color:rgba(255,255,255,.92);text-decoration:none;padding:2px 0}
+.svc-x{position:absolute;right:12px;top:12px;border:0;background:rgba(255,255,255,.25);width:28px;height:28px;min-height:28px;border-radius:50%;cursor:pointer;color:#fff;font-size:14px;display:grid;place-items:center;padding:0}
+.svc-msgs{overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:14px;background:linear-gradient(160deg,#eafaf1,#dff3e8);min-height:230px;max-height:330px}
+.svc-row{display:flex;gap:6px;align-items:center}
+.svc-row.me{justify-content:flex-end}
+.svc-mini{width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;background:#fff}
+.svc-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-vava{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(135deg,#34d399,#07c160);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.svc-bub{max-width:76%;padding:9px 12px;font-size:13.5px;line-height:1.55;word-break:break-word;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid #cdeeda;box-shadow:0 4px 14px rgba(7,140,80,.10)}
+.svc-row.me .svc-bub{background:linear-gradient(135deg,rgba(52,211,153,.9),rgba(7,193,96,.9));color:#fff;border-color:transparent}
+.svc-bub img{max-width:170px;border-radius:12px;display:block}
+.svc-foot{display:flex;gap:7px;padding:11px;background:#fff;align-items:center;flex:none}
+.svc-foot input[type=text]{flex:1;border:0;outline:0;padding:11px 14px;font-size:13.5px;min-width:0;background:#f0f4f1;border-radius:999px;color:#1f2937}
+.svc-up{border:0;width:38px;height:38px;min-height:38px;border-radius:50%;background:#e7f6ee;color:#068a46;font-size:19px;cursor:pointer;flex:none;line-height:1;padding:0}
+.svc-send{border:0;padding:0 16px;height:38px;min-height:38px;font-size:13.5px;font-weight:700;cursor:pointer;background:#07c160;color:#fff;border-radius:999px;flex:none}
+.svc-badge{position:absolute;top:-4px;right:-4px;z-index:2;background:#ef4444;color:#fff;font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:999px;display:none;align-items:center;justify-content:center;padding:0 4px;pointer-events:none}
+.chat-fab.svc-locked{display:none}
+@media (prefers-reduced-motion: reduce){ .svc-pop,.svc-pop.open{transition:none} }
+@media (max-width:560px){ .svc-pop{right:14px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));border-radius:22px} }
 /* 常用工具 · 常用网站卡片网格 */
 .tools-view{display:flex;flex-direction:column;gap:16px}
 .tools-view[hidden]{display:none}
@@ -379,7 +386,6 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
   .sec-head{margin:22px 2px 12px}
   .reader-panel{inset:0;border-radius:0} .reader-hero{height:220px;width:92%;margin:16px auto 2px;border-radius:20px} .reader-hero.reader-hero-photo,.reader-hero:has(.photo-cover-img){height:auto;aspect-ratio:4/3} .reader-inner{padding:18px 16px 30px}
   .step-media{height:176px} .step-scene{width:84px;height:84px;border-radius:24px} .step-scene svg{width:46px;height:46px} .step-body{padding:16px}
-  .contact-row strong{white-space:normal;word-break:break-all}
 }
 /* 右下角悬浮组：自制在线咨询头像钮（48px）在最下，背景音乐钮（44px）在它上方，上下排列不重叠 */
 .chat-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:55;width:48px;height:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow);padding:3px;transition:transform .18s ease,opacity .22s ease;animation:chatFabIn .45s ease .15s backwards}
@@ -392,7 +398,6 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
 .chat-online{position:absolute;top:0;right:0;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2.5px solid var(--glass-strong);box-shadow:0 2px 6px rgba(22,163,74,.45);pointer-events:none}
 .chat-fab-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1;padding:8px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease}
 .chat-fab:hover .chat-fab-tip,.chat-fab:focus-visible .chat-fab-tip,.chat-fab.show-tip .chat-fab-tip{opacity:1;transform:translate(0,-50%)}
-.chat-fab.contact-tip-showing .chat-fab-tip{opacity:0;transform:translate(6px,-50%)}
 @media (prefers-reduced-motion: reduce){ .chat-fab{animation:none;transition:none} .chat-fab:hover,.chat-fab:active{transform:none} .chat-fab-tip{transition:none} }
 @media (max-width:560px){ .chat-fab{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));width:46px;height:46px;min-height:46px} .chat-fab-tip{display:none} }
 /* 背景音乐开关 · 旋转音符按钮，位于自制聊天按钮上方 */
@@ -404,14 +409,14 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
 .music-btn.playing .music-slash{opacity:0}
 @media (prefers-reduced-motion: reduce){ .music-btn.playing .note{animation:none} .music-btn .note,.music-slash{transition:none} }
 @media (max-width:560px){ .music-btn{right:16px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));width:42px;height:42px;min-height:42px} .music-btn .note{width:20px;height:20px} }
-/* 提示气泡 · 音乐气泡指向音乐按钮、联系气泡指向头像按钮，上下错开各自对齐，页面可见后弹出、停留 6 秒自动消失 */
-.music-tip,.contact-tip{position:fixed;right:76px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:56;max-width:calc(100vw - 100px);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;line-height:1.4;padding:9px 13px;border-radius:999px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
-.music-tip.show,.contact-tip.show{opacity:1;transform:translateX(0);animation:tipPop .5s cubic-bezier(.2,.9,.3,1.35)}
+/* 提示气泡 · 音乐气泡指向音乐按钮、客服气泡指向头像按钮，上下错开各自对齐，页面可见后弹出、停留 6 秒自动消失 */
+.music-tip,.svc-tip{position:fixed;right:76px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:56;max-width:calc(100vw - 100px);background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;line-height:1.4;padding:9px 13px;border-radius:999px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .35s ease,transform .35s ease;white-space:nowrap}
+.music-tip.show,.svc-tip.show{opacity:1;transform:translateX(0);animation:tipPop .5s cubic-bezier(.2,.9,.3,1.35)}
 @keyframes tipPop{0%{transform:translateX(16px) scale(.8)}55%{transform:translateX(-4px) scale(1.05)}100%{transform:translateX(0) scale(1)}}
-.music-tip::after,.contact-tip::after{content:"";position:absolute;right:-6px;top:50%;width:11px;height:11px;background:var(--glass-strong);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
-@media (prefers-reduced-motion: reduce){ .music-tip,.contact-tip{transition:none} .music-tip.show,.contact-tip.show{animation:none} }
-.contact-tip{bottom:calc(23px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
-@media (max-width:560px){ .music-tip,.contact-tip{right:68px;bottom:calc(73px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));font-size:12.5px;padding:8px 12px} .contact-tip{right:70px;bottom:calc(19px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))} }
+.music-tip::after,.svc-tip::after{content:"";position:absolute;right:-6px;top:50%;width:11px;height:11px;background:var(--glass-strong);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+@media (prefers-reduced-motion: reduce){ .music-tip,.svc-tip{transition:none} .music-tip.show,.svc-tip.show{animation:none} }
+.svc-tip{bottom:calc(23px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+@media (max-width:560px){ .music-tip,.svc-tip{right:68px;bottom:calc(73px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));font-size:12.5px;padding:8px 12px} .svc-tip{right:70px;bottom:calc(19px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))} }
 
 /* 图片骨架占位：青瓷色块 + 微光扫过，加载完成后图片淡入；未就绪/占位 src 时保持骨架，不露破图图标 */
 :root{--skel-a:#d3e9e1;--skel-b:#eef7f2;--skel-c:#c6e2d7;--skel-shine:rgba(255,255,255,.55)}
@@ -426,8 +431,6 @@ img.skel-img.is-loaded{opacity:1}
 img.skel-img.no-fade{transition:none}
 .avatar-wrap{width:84px;height:84px;flex:none;border-radius:50%;border:3px solid var(--glass-strong);box-shadow:0 8px 20px rgba(15,118,110,.28)}
 .avatar-wrap .avatar{width:100%;height:100%;border:0;box-shadow:none;background:transparent}
-.contact-avatar-wrap{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--glass-strong);box-shadow:0 6px 16px rgba(15,118,110,.25)}
-.contact-avatar-wrap .contact-pop-avatar{width:100%;height:100%;border:0;box-shadow:none;background:transparent}
 @media (max-width:560px){.avatar-wrap{width:72px;height:72px}}
 @media (prefers-reduced-motion: reduce){.skel::after{animation:none;transform:none;background:none}img.skel-img{transition:none}}
 </style>
@@ -548,43 +551,35 @@ img.skel-img.no-fade{transition:none}
   <span class="music-slash" aria-hidden="true"></span>
 </button>
 <div class="music-tip" id="musicTip" role="status">点击此处关闭音乐</div>
-<!-- 右下角悬浮联系方式：点头像按钮展开 -->
-<div class="contact-pop" id="contactPop" role="dialog" aria-label="联系方式" aria-hidden="true">
-  <div class="contact-pop-head">
-    <span class="contact-avatar-wrap skel"><img class="contact-pop-avatar skel-img" src="__IMG_cad896eab5__" alt="小K的头像" loading="lazy" decoding="async"></span>
-    <div>
-      <div class="contact-pop-name">小K</div>
-      <p class="contact-pop-sub"><i aria-hidden="true"></i>在线 · 欢迎咨询</p>
+<!-- 右下角在线客服：点头像按钮展开聊天面板 -->
+<div class="svc-pop" id="svcPop" role="dialog" aria-label="在线客服" aria-hidden="true">
+  <div class="svc-banner">
+    <div class="svc-toprow">
+      <div class="svc-ava"><img src="__IMG_cad896eab5__" alt="小K的头像" loading="lazy" decoding="async"><span class="svc-dot" aria-hidden="true"></span></div>
+      <div>
+        <div class="svc-name">小K网络工作室</div>
+        <p class="svc-sub"><span class="svc-odot" aria-hidden="true"></span>在线 · 通常几分钟内回复</p>
+        <a class="svc-mail" href="mailto:ssssfaka@gmail.com">客服邮箱：ssssfaka@gmail.com</a>
+      </div>
     </div>
-    <button type="button" class="contact-pop-close" id="contactPopClose" aria-label="关闭联系方式"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button type="button" class="svc-x" id="svcClose" aria-label="关闭在线客服">✕</button>
   </div>
-  <p class="contact-pop-note">咨询购买请优先加QQ，微信主要用于售后服务，如您没有QQ可加微信，信任危机者勿扰，谢谢。</p>
-  <div class="contact-pop-rows">
-    <div class="contact-row">
-      <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12.3" rx="5.8" ry="7.6"/><path d="M6.4 10.8c-1.2 1-1.7 2.7-1.3 4.2M17.6 10.8c1.2 1 1.7 2.7 1.3 4.2"/><path d="M9.8 8.8h.01M14.2 8.8h.01"/><path d="m10.7 11 1.3 1.1 1.3-1.1"/><path d="M8.3 20.6h2.6M13.1 20.6h2.6"/></svg></span>
-      <span class="contact-text"><span class="contact-kind">QQ</span><strong>897878887</strong></span>
-      <button type="button" class="contact-copy" data-copy-contact="897878887" data-copy-label="QQ号" aria-label="复制QQ号 897878887"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
-    </div>
-    <div class="contact-row">
-      <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 4.5c-3.2.4-5.7 2.7-5.7 5.6 0 1.6.8 3 2 4L4 17.5l3.2-1.2c.4.1.9.2 1.4.2.3 0 .6 0 .9-.1-.2-.6-.3-1.2-.3-1.8 0-3.2 2.9-5.8 6.5-5.8.4 0 .8 0 1.2.1-.8-2.6-3.6-4.4-7-4.4-.2 0-.5 0-.7 0Z"/><path d="M21.5 14.6c0-2.9-2.6-5.2-5.9-5.2s-5.9 2.3-5.9 5.2 2.6 5.2 5.9 5.2c.7 0 1.3-.1 1.9-.3l2.9 1.1-.8-2.3c1-1 1.9-2.2 1.9-3.7Z"/><path d="M7.2 8.2h.01M12 8.2h.01M13.8 13.4h.01M18 13.4h.01"/></svg></span>
-      <span class="contact-text"><span class="contact-kind">微信</span><strong>ha41913</strong></span>
-      <button type="button" class="contact-copy" data-copy-contact="ha41913" data-copy-label="微信号" aria-label="复制微信号 ha41913"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
-    </div>
-    <div class="contact-row">
-      <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
-      <span class="contact-text"><span class="contact-kind">邮箱</span><strong>xkwceo@gmail.com</strong></span>
-      <button type="button" class="contact-copy" data-copy-contact="xkwceo@gmail.com" data-copy-label="邮箱" aria-label="复制邮箱 xkwceo@gmail.com"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
-    </div>
+  <div class="svc-msgs" id="svcMsgs"></div>
+  <div class="svc-foot">
+    <button type="button" class="svc-up" id="svcUp" title="上传图片" aria-label="上传图片">＋</button>
+    <input type="file" id="svcFile" accept="image/*" hidden>
+    <input type="text" id="svcInp" placeholder="输入消息…" aria-label="输入消息">
+    <button type="button" class="svc-send" id="svcSend">发送</button>
   </div>
-  <p id="contactCopyStatus" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></p>
 </div>
 <!-- 自制悬浮头像按钮 -->
-<button type="button" class="chat-fab" id="chatFab" aria-label="联系方式" title="联系方式" aria-haspopup="dialog" aria-expanded="false" aria-controls="contactPop">
+<button type="button" class="chat-fab svc-locked" id="chatFab" aria-label="在线客服" title="在线客服" aria-haspopup="dialog" aria-expanded="false" aria-controls="svcPop">
   <span class="chat-fab-ring skel"><img class="skel-img" src="__IMG_cad896eab5__" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
   <span class="chat-online" aria-hidden="true"></span>
-  <span class="chat-fab-tip" aria-hidden="true">联系我</span>
+  <span class="svc-badge" id="svcBadge" aria-hidden="true"></span>
+  <span class="chat-fab-tip" aria-hidden="true">在线客服</span>
 </button>
-<div class="contact-tip" id="contactTip" role="status">点我联系</div>
+<div class="svc-tip" id="svcTip" role="status">有问题？点我咨询</div>
 
 <div class="reader" id="reader" aria-hidden="true">
   <div class="reader-bg" id="readerBg"></div>
@@ -1358,39 +1353,174 @@ render();
 })();
 </script>
 <script>
-/* 右下角悬浮联系方式弹窗：点头像展开/收起，点卡片外或按 Esc 关闭，每项可一键复制 */
+/* 右下角在线客服聊天：点头像展开/收起，文字+图片双向，长轮询收回复，未读红点，叮咚提示音。
+   密码门：未解锁教程前悬浮钮隐藏、不启动轮询；解锁后才显示并启动。 */
 (function(){
+  var API = "https://xkw-service.ssssfaka.workers.dev";
   var fab = document.getElementById("chatFab");
-  var pop = document.getElementById("contactPop");
+  var pop = document.getElementById("svcPop");
   if(!fab || !pop) return;
-  var closeBtn = document.getElementById("contactPopClose");
-  var status = document.getElementById("contactCopyStatus");
-  var tip = document.getElementById("contactTip");
-  var tipTimer = null, tipGoneTimer = null, tipShowTimer = null, tipDismissed = false;
-  function hideTip(){
-    if(!tip || tipDismissed) return;
-    tipDismissed = true;
-    if(tipShowTimer){ clearTimeout(tipShowTimer); tipShowTimer = null; }
-    if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; }
-    tip.classList.remove("show");
-    if(tipGoneTimer) clearTimeout(tipGoneTimer);
-    tipGoneTimer = setTimeout(function(){
-      tipGoneTimer = null;
-      fab.classList.remove("contact-tip-showing");
-    }, 400);
+  var msgs = document.getElementById("svcMsgs");
+  var inp = document.getElementById("svcInp");
+  var badge = document.getElementById("svcBadge");
+  var tip = document.getElementById("svcTip");
+  var sid = null;
+  try{ sid = localStorage.getItem("xk_sid"); }catch(e){}
+  if(!sid){
+    sid = "v-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+    try{ localStorage.setItem("xk_sid", sid); }catch(e){}
   }
+  var lastId = 0, unread = 0, audioCtx = null, started = false;
+  function unlockAudio(){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var b = audioCtx.createBuffer(1,1,22050), src = audioCtx.createBufferSource();
+      src.buffer = b; src.connect(audioCtx.destination); src.start(0);
+    }catch(e){}
+  }
+  document.addEventListener("touchend", unlockAudio);
+  document.addEventListener("click", unlockAudio);
+  function ding(){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime;
+      [[1046.5,0],[784,0.28]].forEach(function(p){
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = p[0];
+        g.gain.setValueAtTime(0.0001, t + p[1]);
+        g.gain.exponentialRampToValueAtTime(0.25, t + p[1] + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + p[1] + 0.45);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t + p[1]); o.stop(t + p[1] + 0.5);
+      });
+    }catch(e){}
+  }
+  function addRow(me){
+    var r = document.createElement("div");
+    r.className = "svc-row" + (me ? " me" : "");
+    msgs.appendChild(r);
+    msgs.scrollTop = msgs.scrollHeight;
+    return r;
+  }
+  function addAvatar(r, me){
+    if(me){
+      var v = document.createElement("div");
+      v.className = "svc-vava"; v.textContent = "客";
+      r.appendChild(v);
+    }else{
+      var m = document.createElement("div");
+      m.className = "svc-mini";
+      var im = document.createElement("img");
+      im.src = "__IMG_cad896eab5__"; im.alt = "";
+      m.appendChild(im); r.appendChild(m);
+    }
+  }
+  function addText(text, me){
+    var r = addRow(me);
+    if(!me) addAvatar(r, false);
+    var b = document.createElement("div");
+    b.className = "svc-bub"; b.textContent = text;
+    r.appendChild(b);
+    if(me) addAvatar(r, true);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  function addImg(src, me){
+    var r = addRow(me);
+    if(!me) addAvatar(r, false);
+    var b = document.createElement("div");
+    b.className = "svc-bub"; b.style.padding = "5px";
+    var i = document.createElement("img");
+    i.src = src; i.alt = "";
+    b.appendChild(i); r.appendChild(b);
+    if(me) addAvatar(r, true);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  addText("您好，这里是小K网络工作室，有什么可以帮您？", false);
+  function post(payload){
+    return fetch(API + "/api/send", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); });
+  }
+  function send(){
+    var v = inp.value.trim();
+    if(!v) return;
+    inp.value = "";
+    addText(v, true);
+    post({sid: sid, text: v}).then(function(d){
+      if(!d.ok) addText(d.error || "发送失败，请稍后再试", false);
+    }).catch(function(){ addText("发送失败，请检查网络后重试", false); });
+  }
+  document.getElementById("svcSend").onclick = send;
+  inp.addEventListener("keydown", function(e){ if(e.key === "Enter") send(); });
+  var file = document.getElementById("svcFile");
+  document.getElementById("svcUp").onclick = function(){ file.click(); };
+  function sendImg(dataUrl){
+    addImg(dataUrl, true);
+    post({sid: sid, image: dataUrl}).then(function(d){
+      if(!d.ok) addText(d.error || "图片发送失败", false);
+    }).catch(function(){ addText("图片发送失败，请重试", false); });
+  }
+  function readImg(f){
+    var rd = new FileReader();
+    rd.onload = function(){ sendImg(rd.result); };
+    rd.onerror = function(){ addText("图片读取失败，请换一张试试", false); };
+    rd.readAsDataURL(f);
+  }
+  // >3MB 的图先在浏览器里压到最长边 1920px、JPEG 0.85 再发，截图文字仍清晰
+  function compressImg(f){
+    var url = URL.createObjectURL(f), img = new Image();
+    function fail(){
+      URL.revokeObjectURL(url);
+      if(f.size <= 10 * 1024 * 1024) readImg(f);
+      else addText("图片处理失败，请换一张小一点的图", false);
+    }
+    img.onload = function(){
+      try{
+        var scale = Math.min(1, 1920 / Math.max(img.naturalWidth, img.naturalHeight));
+        var cv = document.createElement("canvas");
+        cv.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        cv.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        var cx = cv.getContext("2d");
+        cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+        cx.drawImage(img, 0, 0, cv.width, cv.height);
+        var out = cv.toDataURL("image/jpeg", 0.85);
+        if(out.length > 13 * 1024 * 1024) out = cv.toDataURL("image/jpeg", 0.7);
+        URL.revokeObjectURL(url);
+        sendImg(out);
+      }catch(e){ fail(); }
+    };
+    img.onerror = fail;
+    img.src = url;
+  }
+  file.onchange = function(){
+    var f = file.files[0];
+    file.value = "";
+    if(!f) return;
+    if(f.size > 20 * 1024 * 1024){ addText("图片太大了，请发 20MB 以内的", false); return; }
+    if(f.size > 3 * 1024 * 1024) compressImg(f);
+    else readImg(f);
+  };
   function isOpen(){ return pop.classList.contains("open"); }
   function setOpen(open){
-    if(open) hideTip();
+    if(open){
+      hideTip();
+      unread = 0;
+      badge.style.display = "none";
+    }
     pop.classList.toggle("open", open);
     pop.setAttribute("aria-hidden", open ? "false" : "true");
     fab.setAttribute("aria-expanded", open ? "true" : "false");
+    if(open) msgs.scrollTop = msgs.scrollHeight;
   }
   fab.addEventListener("click", function(e){
     e.stopPropagation();
     setOpen(!isOpen());
   });
-  if(closeBtn) closeBtn.addEventListener("click", function(){ setOpen(false); fab.focus(); });
+  document.getElementById("svcClose").addEventListener("click", function(){ setOpen(false); fab.focus(); });
   document.addEventListener("click", function(e){
     if(!isOpen()) return;
     if(pop.contains(e.target) || fab.contains(e.target)) return;
@@ -1399,12 +1529,43 @@ render();
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape" && isOpen()){ setOpen(false); fab.focus(); }
   });
-  /* 提示气泡：每次打开/刷新网页都弹一次，不用 localStorage/sessionStorage 记已显示。
-     等页面真正可见后再弹出（后台预加载时不计时），停留 6 秒自动淡出。
-     气泡元素不删除：浏览器从缓存恢复页面（返回/重开）时脚本不重跑，靠 pageshow 重新弹一次。 */
+  function poll(){
+    fetch(API + "/api/poll?sid=" + encodeURIComponent(sid) + "&after=" + lastId)
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d.ok && d.messages.length){
+          d.messages.forEach(function(m){
+            lastId = Math.max(lastId, m.id);
+            if(m.type === "image"){
+              addImg(API + "/api/img?sid=" + encodeURIComponent(sid) + "&id=" + m.id, false);
+              if(m.caption) addText(m.caption, false);
+            }else{
+              addText(m.text, false);
+            }
+          });
+          ding();
+          if(!isOpen()){
+            unread += d.messages.length;
+            badge.textContent = unread > 99 ? "99+" : unread;
+            badge.style.display = "flex";
+          }
+        }
+        poll();
+      })
+      .catch(function(){ setTimeout(poll, 2000); });
+  }
+  /* 提示气泡：解锁后每次打开/刷新弹一次，停留 6 秒自动淡出 */
+  var tipTimer = null, tipShowTimer = null, tipDismissed = false;
+  function hideTip(){
+    if(!tip || tipDismissed) return;
+    tipDismissed = true;
+    if(tipShowTimer){ clearTimeout(tipShowTimer); tipShowTimer = null; }
+    if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; }
+    tip.classList.remove("show");
+  }
   function showTip(){
-    if(!tip || tipDismissed || document.hidden) return;
-    void tip.offsetWidth; /* 强制重排，让淡入过渡生效（不用 rAF，后台时 rAF 会被暂停） */
+    if(!tip || tipDismissed || document.hidden || !started) return;
+    void tip.offsetWidth;
     tip.classList.add("show");
     tipTimer = setTimeout(hideTip, 6000);
   }
@@ -1414,55 +1575,34 @@ render();
     tipShowTimer = setTimeout(showTip, 800);
   }
   function popTipEachOpen(){
-    if(!tip) return;
+    if(!tip || !started) return;
     tipDismissed = false;
     if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; }
-    if(tipGoneTimer){ clearTimeout(tipGoneTimer); tipGoneTimer = null; }
     tip.classList.remove("show");
-    fab.classList.add("contact-tip-showing");
     scheduleTip();
   }
   if(tip){
-    fab.classList.add("contact-tip-showing");
     document.addEventListener("visibilitychange", scheduleTip);
     window.addEventListener("pageshow", popTipEachOpen);
-    scheduleTip();
   }
-  Array.prototype.forEach.call(pop.querySelectorAll("[data-copy-contact]"), function(btn){
-    var label = btn.querySelector("span");
-    var timer = null;
-    btn.addEventListener("click", function(){
-      var text = btn.getAttribute("data-copy-contact") || "";
-      var kind = btn.getAttribute("data-copy-label") || "联系方式";
-      function done(){
-        btn.classList.add("copied");
-        if(label) label.textContent = "已复制 ✓";
-        if(status) status.textContent = kind + "已复制";
-        clearTimeout(timer);
-        timer = setTimeout(function(){
-          btn.classList.remove("copied");
-          if(label) label.textContent = "复制";
-          if(status) status.textContent = "";
-        }, 2200);
-      }
-      function fail(){
-        if(label) label.textContent = "复制失败";
-        if(status) status.textContent = kind + "复制失败，请长按复制";
-        clearTimeout(timer);
-        timer = setTimeout(function(){ if(label) label.textContent = "复制"; }, 2200);
-      }
-      function fallback(){
-        var ta = document.createElement("textarea");
-        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        try{ document.execCommand("copy"); done(); }catch(err){ fail(); }
-        document.body.removeChild(ta);
-      }
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(done, fallback);
-      }else{ fallback(); }
-    });
-  });
+  /* 密码门：解锁标记与教程密码门共用，未解锁不显示悬浮钮、不轮询 */
+  function isUnlocked(){
+    try{ return window.localStorage && localStorage.getItem("xk_tutorial_unlocked_3_v1") === "1"; }catch(e){ return false; }
+  }
+  function start(){
+    if(started) return;
+    started = true;
+    fab.classList.remove("svc-locked");
+    scheduleTip();
+    poll();
+  }
+  if(isUnlocked()){
+    start();
+  }else{
+    var gateTimer = setInterval(function(){
+      if(isUnlocked()){ clearInterval(gateTimer); start(); }
+    }, 800);
+  }
 })();
 if(window.__skelScan) window.__skelScan();
 </script>
