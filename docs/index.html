@@ -1585,10 +1585,7 @@ render();
     document.addEventListener("visibilitychange", scheduleTip);
     window.addEventListener("pageshow", popTipEachOpen);
   }
-  /* 密码门：解锁标记与教程密码门共用，未解锁不显示悬浮钮、不轮询 */
-  function isUnlocked(){
-    try{ return window.localStorage && localStorage.getItem("xk_tutorial_unlocked_3_v1") === "1"; }catch(e){ return false; }
-  }
+  /* 客服不设密码门：所有访客打开就能看到悬浮钮并咨询（用户 2026-12-24 定版） */
   function start(){
     if(started) return;
     started = true;
@@ -1596,13 +1593,7 @@ render();
     scheduleTip();
     poll();
   }
-  if(isUnlocked()){
-    start();
-  }else{
-    var gateTimer = setInterval(function(){
-      if(isUnlocked()){ clearInterval(gateTimer); start(); }
-    }, 800);
-  }
+  start();
 })();
 if(window.__skelScan) window.__skelScan();
 </script>
