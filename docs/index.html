@@ -7,9 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' fill='%23fff' font-family='Arial' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='48' cy='16' r='4' fill='%237FD1C0'/%3E%3C/svg%3E"/>
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' fill='%23fff' font-family='Arial' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='48' cy='16' r='4' fill='%237FD1C0'/%3E%3C/svg%3E"/>
 <title>小K技术分享-教程网</title>
-<link rel="preload" as="image" href="__IMG_cad896eab5__" fetchpriority="high">
-<link rel="preload" as="image" href="__IMG_4d9064654a__" fetchpriority="high">
-<link rel="preload" as="image" href="__IMG_0853a4eafe__" fetchpriority="high">
+<link rel="preload" as="script" href="assets/imgs-home.js" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -931,6 +929,7 @@ $("lockForm").addEventListener("submit", function(e){
 });
 function openReader(id){
   var t = TUTORIALS.filter(function(x){return x.id===id})[0]; if(!t) return;
+  if(window.__loadTutorialImgs) window.__loadTutorialImgs(id);
   if(!isTutorialUnlocked(id)){ showLockGate(id); return; }
   state.current=t;
   $("readerContent").innerHTML =
@@ -1597,5 +1596,5 @@ render();
 })();
 if(window.__skelScan) window.__skelScan();
 </script>
-<script src="assets/imgs-0.js"></script><script defer src="assets/imgs-1.js"></script><script defer src="assets/imgs-2.js"></script><script defer src="assets/imgs-3.js"></script><script defer src="assets/imgs-4.js"></script><script defer src="assets/imgs-5.js"></script><script defer src="assets/imgs-6.js"></script><script>(function(){function fix(){var m=window.__IMGS||{};document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])im.src=m[mm[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])el.setAttribute('style',s.replace(mm[0],m[mm[1]]));});}window.__fixImgs=fix;fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});window.addEventListener('load',fix);})();</script></body>
+<script defer src="assets/imgs-home.js"></script><script>(function(){var packs={3:["imgs-sr-1.js", "imgs-sr-2.js", "imgs-sr-3.js", "imgs-sr-4.js", "imgs-sr-5.js"],4:["imgs-fl-1.js"]};var started={};window.__loadTutorialImgs=function(id){var list=packs[id]||[];list.forEach(function(src){if(started[src])return;started[src]=true;var sc=document.createElement("script");sc.src="assets/"+src;sc.async=true;sc.onload=function(){if(window.__fixImgs)window.__fixImgs();if(window.__skelScan)window.__skelScan();};document.head.appendChild(sc);});};})();</script><script>(function(){function fix(){var m=window.__IMGS||{};document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])im.src=m[mm[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var mm=s.match(/__IMG_([0-9a-f]{10})__/);if(mm&&m[mm[1]])el.setAttribute('style',s.replace(mm[0],m[mm[1]]));});}window.__fixImgs=fix;fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});window.addEventListener('load',fix);})();</script></body>
 </html>
