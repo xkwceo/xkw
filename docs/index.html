@@ -794,7 +794,7 @@ var TUTORIALS = [
      {d:"想切回自动，把【🚀 策略选择】重新选回【自动选择】即可；也可以直接选某个国家组，在该地区内自动选优。手动固定适合看视频防跳地区、或某个节点送中时手动避开；日常建议自动。"}]},
    {t:"以后怎么更新", d:"脚本有新版时，进【工具】→【进阶配置】→【脚本】刷新 flclash-override，再回配置的【扩展】里点【立即应用】。机场订阅更新不用重配，覆写会自动重新套用。"}]}
 ];
-var CATS = ["全部","Windows","Apple","Android","Ai","常用工具","经营业务"];
+var CATS = ["全部","经营业务","Windows","Apple","Android","Ai","常用工具"];
 var state = {cat:"全部", q:"", favs:{}, done:{}, current:null};
 var $ = function(id){return document.getElementById(id)};
 function coverHTML(item, prio){ if(item.cover) return '<img class="photo-cover-img skel-img" src="'+esc(item.cover.src)+'" alt="'+esc(item.cover.alt||"")+'" '+(prio?'fetchpriority="high"':'loading="lazy"')+' decoding="async">'; return SVG_COVERS[item.svg] || SVG_COVERS.router; }
@@ -813,6 +813,7 @@ function render(){
   var bv = $("bizView");
   if(bv) bv.hidden = !isBiz;
   $("grid").style.display = (isTools||isBiz) ? "none" : "";
+  var ht=document.querySelector(".sec-head h2"); if(ht) ht.textContent = isBiz ? "经营业务" : (isTools ? "常用工具" : "教学大纲");
   if(isBiz){
     $("countPill").textContent = "经营业务 · 欢迎咨询";
     $("listHint").textContent = "小K网络工作室 · 售后保障，放心购买";
