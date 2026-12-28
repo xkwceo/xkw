@@ -405,6 +405,12 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-
 @keyframes noteSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .music-slash{position:absolute;left:50%;top:50%;width:28px;height:2.5px;border-radius:99px;background:var(--coral);transform:translate(-50%,-50%) rotate(-45deg);opacity:1;transition:opacity .2s ease;pointer-events:none}
 .music-btn.playing .music-slash{opacity:0}
+
+.music-vol{position:fixed;right:72px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:57;display:flex;align-items:center;gap:8px;background:var(--glass-strong);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:10px 14px;opacity:0;pointer-events:none;transform:translateX(8px);transition:opacity .25s ease,transform .25s ease}
+.music-vol.show{opacity:1;pointer-events:auto;transform:translateX(0)}
+.music-vol input[type=range]{width:110px;accent-color:var(--teal)}
+.music-vol span{font-size:12px;font-weight:700;color:var(--ink);min-width:34px;text-align:right}
+@media (max-width:560px){ .music-vol{right:66px;bottom:calc(78px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))} }
 @media (prefers-reduced-motion: reduce){ .music-btn.playing .note{animation:none} .music-btn .note,.music-slash{transition:none} }
 @media (max-width:560px){ .music-btn{right:16px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));width:42px;height:42px;min-height:42px} .music-btn .note{width:20px;height:20px} }
 /* 提示气泡 · 音乐气泡指向音乐按钮、客服气泡指向头像按钮，上下错开各自对齐，页面可见后弹出、停留 6 秒自动消失 */
@@ -555,6 +561,7 @@ img.skel-img.no-fade{transition:none}
   <svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
   <span class="music-slash" aria-hidden="true"></span>
 </button>
+<div class="music-vol" id="musicVol"><span style="min-width:0">音量</span><input type="range" id="musicRange" min="0" max="100" value="50" aria-label="背景音乐音量"><span id="musicVolNum">50%</span></div>
 <div class="music-tip" id="musicTip" role="status">点击此处关闭音乐</div>
 <!-- 右下角在线客服：点头像按钮展开聊天面板 -->
 <div class="svc-pop" id="svcPop" role="dialog" aria-label="在线客服" aria-hidden="true">
@@ -1281,7 +1288,7 @@ render();
   var btn = document.getElementById("musicBtn");
   var tip = document.getElementById("musicTip");
   if(!audio || !btn) return;
-  audio.volume = 0.3;   /* 背景音乐默认音量 30% */
+  audio.volume = 0.5;   /* 背景音乐默认音量 50% */
   var userPaused = false;   /* 用户在本页主动暂停后，首次交互不再自动拉起播放 */
   var fallbackArmed = false;
   function setUI(on){
@@ -1324,6 +1331,23 @@ render();
     else{ userPaused = true; audio.pause(); setUI(false); }
     hideTip();
   });
+
+  /* 音量控制：电脑鼠标悬停音乐按钮弹出滑杆；手机长按弹出，点别处收起。音量记住。 */
+  var volBox=document.getElementById("musicVol"),range=document.getElementById("musicRange"),volNum=document.getElementById("musicVolNum");
+  if(volBox&&range){
+    var saved=parseInt(localStorage.getItem("bgm-vol")||"50",10); if(isNaN(saved))saved=50;
+    range.value=saved; audio.volume=saved/100; volNum.textContent=saved+"%";
+    range.addEventListener("input",function(){audio.volume=range.value/100;volNum.textContent=range.value+"%";localStorage.setItem("bgm-vol",range.value);});
+    var hideT=null;
+    function showVol(){clearTimeout(hideT);volBox.classList.add("show");}
+    function hideVol(){hideT=setTimeout(function(){volBox.classList.remove("show");},600);}
+    btn.addEventListener("mouseenter",showVol); btn.addEventListener("mouseleave",hideVol);
+    volBox.addEventListener("mouseenter",showVol); volBox.addEventListener("mouseleave",hideVol);
+    var pressT=null,longPressed=false;
+    btn.addEventListener("touchstart",function(){longPressed=false;pressT=setTimeout(function(){longPressed=true;showVol();},500);},{passive:true});
+    btn.addEventListener("touchend",function(e){clearTimeout(pressT);if(longPressed){e.preventDefault();}},{passive:false});
+    document.addEventListener("touchstart",function(e){if(!volBox.contains(e.target)&&!btn.contains(e.target))volBox.classList.remove("show");},{passive:true});
+  }
   audio.addEventListener("play", function(){ setUI(true); });
   audio.addEventListener("pause", function(){ setUI(false); });
   setUI(false);
